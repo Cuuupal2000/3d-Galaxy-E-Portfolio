@@ -1,45 +1,968 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07070a">
-<meta name="description" content="Jhemuel Lloyd Dulla, a fourth-year Information Technology student interested in backend and software development. View his projects, skills, and certifications.">
-<title>Jhemuel Lloyd Dulla | Backend Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
-<script>(function(){var t='dark';try{var s=localStorage.getItem('portfolio-theme');if(s==='light'||s==='dark')t=s;else if(matchMedia('(prefers-color-scheme: light)').matches)t='light'}catch(e){}document.documentElement.dataset.theme=t}())</script>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Jhemuel Lloyd Dulla, a fourth-year BSIT student at Foundation University Dumaguete focused on frontend web development with backend experience. Explore his 3D galaxy portfolio, projects, skills, and certifications.">
+  <title>Jhemuel Lloyd Dulla | Frontend Developer — 3D Galaxy Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="big" aria-hidden="true">PORTFOLIO</div>
-  <img class="portrait" src="images/profile.png" alt="Jhemuel Lloyd Dulla wearing a black polo shirt" width="1086" height="1448" fetchpriority="high">
-  <div class="wrap" style="position:relative">
-    <nav class="topbar" aria-label="Main navigation"><a class="brand" href="#top">JD<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu"><span></span><span></span><span></span></button><div class="nav-links" id="nav-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#certs">Certifications</a><a href="#contact">Contact</a></div><button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span aria-hidden="true">☼</span></button></nav>
-    <div class="intro">
-      <div class="hello">Hello, I'm</div><h1 class="name">Jhemuel<br>Lloyd Dulla</h1>
-      <div class="role">Backend Developer</div>
-      <p>I'm a fourth-year BSIT student at Foundation University Dumaguete. I build APIs, databases, and the logic behind web systems, and I'm seeking an OJT opportunity in backend or software development.</p>
-      <div class="btns"><a class="btn fill" href="#projects">View projects</a><a class="btn" href="resume/resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></div>
+  <!-- Subtle Cinema Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Cinematic Loading Screen -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-ring"><span></span><span></span></div>
+      <div class="loader-brand">JD<span>.</span></div>
+      <p class="loader-text">INITIALIZING GALAXY TELEMETRY</p>
+      <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
     </div>
-    <div class="tagline"><i aria-hidden="true">&#10022;</i><p>Turning ideas into reliable backend systems.</p></div>
-    <div class="stats"><div><strong data-count="4">4</strong><span>Certifications<br>earned</span></div><div><strong data-count="1">1</strong><span>Capstone<br>project</span></div><div><strong data-count="4" data-suffix="th">4th</strong><span>Year<br>BSIT</span></div></div>
   </div>
-</header>
-<section id="projects"><div class="wrap"><div class="head"><h2>Selected projects</h2><hr><span class="head-note">Click a project to open its gallery &rarr;</span></div><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="php">PHP</button><button class="filter" data-filter="mysql">MySQL</button><button class="filter" data-filter="firebase">Firebase</button><button class="filter" data-filter="codeigniter">CodeIgniter</button></div><div class="grid3">
-  <article class="proj" data-num="01" data-video="images/synapse/synapse-promo.mp4" data-poster="images/synapse/poster.jpg"><div class="shot"><img src="images/synapse/poster.jpg" alt="SYNAPSE promo video"><img src="images/synapse/1-clinic-appointments-portal.jpg" alt="SYNAPSE clinic appointments with mobile student portal"><img src="images/synapse/2-clinic-appointments-dashboard.jpg" alt="SYNAPSE clinic appointments dashboard"><img src="images/synapse/3-guidance-appointments.jpg" alt="SYNAPSE guidance appointments dashboard"></div><h3>SYNAPSE</h3><p>Built SYNAPSE backend modules using CodeIgniter 4, PHP, and MySQL. Worked on REST APIs, authentication, database design, RBAC, audit logs, and sensitive record protection. Collaborated with DEV CORE using Git/GitHub.</p><div class="tags">CodeIgniter 4 · MySQL · RBAC</div></article>
-  <article class="proj" data-num="02"><div class="shot"><img src="images/sales-inventory/1-SaleReportGenerate.PNG" alt="Dashboard of the sales and inventory system"><img src="images/sales-inventory/products.jpg" alt="Product dashboard of the sales and inventory system"><img src="images/sales-inventory/report.jpg" alt="Sales report page of the sales and inventory system"></div><h3>Sales &amp; Inventory System</h3><p>Web app to manage customers, products, and orders, with sales and inventory reports. Built on the Northwind database.</p><div class="tags">PHP · MySQL · PDO</div></article>
-  <article class="proj" data-num="03"><div class="shot"><img src="images/my-flower-shop/1-seller-analytics.jpg" alt="Seller analytics dashboard"><img src="images/my-flower-shop/2-rider-dashboard.jpg" alt="Rider dashboard with delivery analytics"><img src="images/my-flower-shop/3-seller-add-product.jpg" alt="Seller form for adding a new product"><img src="images/my-flower-shop/4-seller-products-orders.jpg" alt="Seller product catalogue and incoming orders"><img src="images/my-flower-shop/5-rider-deliveries.jpg" alt="Rider available deliveries list"><img src="images/my-flower-shop/6-buyer-dashboard.jpg" alt="Buyer dashboard showing available sellers and a rose product"></div><h3>My Flower Shop</h3><p>Online flower shop with separate buyer, seller, and rider dashboards, Firebase login, and GCash payment options.</p><div class="tags">PHP · MySQL · Firebase · JavaScript</div></article>
-</div></div></section>
-<section id="about"><div class="wrap cols"><div><h2>Education &amp; skills</h2><div class="sub" style="margin-top:22px">Education</div><div class="item"><div>BS Information Technology<small>Foundation University Dumaguete</small></div><em>Fourth year</em></div><div class="sub" style="margin-top:26px">Skills</div><div class="chips"><span>Java</span><span>SQL</span><span>PHP</span><span>CodeIgniter 4</span><span>MySQL</span><span>REST APIs</span><span>Firebase</span><span>JavaScript</span><span>Git</span><span>PC hardware repair</span><span>Windows troubleshooting</span><span>Basic networking</span></div></div>
-<div><h2>How I work</h2><ol class="steps" style="margin-top:24px"><li><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></i><div class="st"><b>Understand</b><span>Clarify the problem, users, and data involved.</span></div></li><li><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="m14 7 3 3"/></svg></i><div class="st"><b>Design</b><span>Plan the database schema and API endpoints.</span></div></li><li><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></i><div class="st"><b>Build</b><span>Write clean, working server-side code.</span></div></li><li><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></i><div class="st"><b>Test</b><span>Check endpoints, edge cases, and security.</span></div></li><li><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7 8-17z"/><path d="m10 13 4-4"/></svg></i><div class="st"><b>Deliver</b><span>Deploy, document, and hand over.</span></div></li></ol></div>
-<div class="quote"><p>Good software is not just what users see. It is what holds it together.</p><div class="sig">Jhemuel</div><div class="quote-foot"><span>Let&rsquo;s build something great together.</span><i aria-hidden="true">&#10022;</i></div></div></div></section>
-<section id="certs"><div class="wrap"><div class="head"><h2>Certifications</h2><hr></div><div class="certs"><article class="cert"><h3>Cyber Threat Management</h3><p>Completed 16 Mar 2025</p><div class="by">Cisco Networking Academy</div></article><a class="cert cert-linked" href="https://philnits.org/passers-ip/" target="_blank" rel="noopener noreferrer"><h3>PhilNITS Level 1</h3><p>Passed 25 Oct 2026</p><div class="by">PhilNITS</div><span class="cert-link">View official passers list <span aria-hidden="true">&#8599;</span></span></a><article class="cert"><h3>Java (Basic)</h3><p>Verified skill certificate</p><div class="by">HackerRank</div></article><article class="cert"><h3>SQL (Basic)</h3><p>Verified skill certificate</p><div class="by">HackerRank</div></article></div></div></section>
-<section id="contact"><div class="wrap contact"><div><h2>Let's work<br><span class="red">together</span></h2><p>I'm looking for an OJT placement in backend or software development. Reach me by email, phone, or Facebook, or through my HackerRank profile.</p><div class="avail"><i aria-hidden="true"></i>Open for OJT placement</div></div><div class="links"><a href="mailto:jhemuellloyddulla012@gmail.com"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></i>Email <span>jhemuellloyddulla012@gmail.com</span></a><a href="tel:+639670727280"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>Phone <span>0967 072 7280</span></a><a href="https://www.facebook.com/jhemuel.dulla.2024" target="_blank" rel="noopener noreferrer"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></i>Facebook <span>Jhemuel Dulla ↗</span></a><a href="https://www.hackerrank.com/profile/jhemuellloyd_du1" target="_blank" rel="noopener noreferrer"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></i>HackerRank <span>jhemuellloyd_du1 ↗</span></a><div class="item"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>Location <span>Dumaguete, Philippines</span></div></div><div class="laptop" aria-hidden="true"><div class="laptop-in"><div class="screen"><img src="images/my-flower-shop/1-seller-analytics.jpg" alt="Flower Shop seller analytics dashboard" loading="lazy"></div><div class="base"></div></div></div></div></section>
-<footer>© 2026 Jhemuel Lloyd Dulla</footer>
-<div class="progress" aria-hidden="true"></div><button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button><div class="toast" role="status" aria-live="polite"></div><div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"><button class="modal-close" aria-label="Close project details">×</button><div class="modal-layout"><div class="gallery"><button class="gallery-prev" aria-label="Previous image">‹</button><img class="gallery-image" alt=""><video class="gallery-video" controls playsinline preload="metadata" hidden></video><button class="gallery-next" aria-label="Next image">›</button><div class="gallery-count"></div></div><div class="modal-copy"><h2 id="modal-title"></h2><p class="modal-description"></p><div class="modal-tags"></div></div></div></div>
-<script src="js/script.js"></script>
+
+  <!-- Fullscreen 3D Three.js Canvas & Projected HUD Labels -->
+  <canvas id="universe-canvas" aria-label="Interactive 3D galaxy portfolio scene"></canvas>
+  <div id="planet-labels" class="planet-labels" aria-hidden="true"></div>
+
+  <!-- Minimal Futuristic Navigation -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" data-nav="home">JD<span>.</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#home" data-nav="home" class="active">Home</a>
+      <a href="#projects" data-nav="galaxy">Galaxy</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#certs" data-nav="certs">Certifications</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Toggle reduced motion">
+        <span class="motion-dot" aria-hidden="true"></span>
+        <span class="motion-label">Motion</span>
+      </button>
+      <a class="nav-resume" href="resume/resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive 3D Galaxy Exploration HUD -->
+  <div class="galaxy-hud" id="galaxy-hud" aria-hidden="true">
+    <div class="galaxy-hint">
+      <span class="pulse-dot"></span>
+      <span>Drag to orbit · Scroll to zoom · Click a planet or the central Sun</span>
+      <button class="hud-exit" id="exit-galaxy" type="button">Exit 3D View</button>
+    </div>
+    <div class="planet-dock" role="toolbar" aria-label="Celestial bodies">
+      <button class="dock-btn dock-sun" data-target="sun" type="button">
+        <span class="dock-dot" style="--c:#d9a441"></span>
+        <span>Core // About</span>
+      </button>
+      <button class="dock-btn" data-target="synapse" type="button">
+        <span class="dock-dot" style="--c:#7eb6e6"></span>
+        <span>01 SYNAPSE</span>
+      </button>
+      <button class="dock-btn" data-target="sales-inventory" type="button">
+        <span class="dock-dot" style="--c:#c8553d"></span>
+        <span>02 Sales &amp; Inventory</span>
+      </button>
+      <button class="dock-btn" data-target="my-flower-shop" type="button">
+        <span class="dock-dot" style="--c:#f0c975"></span>
+        <span>03 My Flower Shop</span>
+      </button>
+      <button class="dock-btn" data-target="jarvis-assistant" type="button">
+        <span class="dock-dot" style="--c:#f0c975"></span>
+        <span>04 J.A.R.V.I.S.</span>
+      </button>
+      <button class="dock-btn" data-target="pulsewatch" type="button">
+        <span class="dock-dot" style="--c:#6ee7b7"></span>
+        <span>05 PulseWatch</span>
+      </button>
+      <button class="dock-btn dock-overview" data-target="overview" type="button">
+        <span>Overview</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Planet Detail Glassmorphism Panel -->
+  <aside class="planet-panel" id="planet-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true">
+    <div class="panel-header">
+      <div>
+        <div class="panel-designation" id="panel-designation">PLANET 01 // SYNAPSE</div>
+        <h2 id="panel-title">SYNAPSE</h2>
+      </div>
+      <button class="panel-close" id="panel-close" type="button" aria-label="Close planet details and return to galaxy">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <div class="panel-gallery" id="panel-gallery">
+        <div class="gallery-stage">
+          <button class="gallery-nav prev" id="gallery-prev" type="button" aria-label="Previous media">‹</button>
+          <img class="gallery-img" id="gallery-img" alt="">
+          <video class="gallery-vid" id="gallery-vid" controls playsinline preload="metadata" hidden></video>
+          <button class="gallery-nav next" id="gallery-next" type="button" aria-label="Next media">›</button>
+          <div class="gallery-counter" id="gallery-counter">1 / 1</div>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <div class="panel-role-pill" id="panel-role"></div>
+      <p class="panel-desc" id="panel-desc"></p>
+
+      <div class="panel-highlights-wrap">
+        <div class="panel-label">// KEY CONTRIBUTIONS</div>
+        <ul class="panel-highlights" id="panel-highlights"></ul>
+      </div>
+
+      <div class="panel-tech-wrap">
+        <div class="panel-label">// TECHNOLOGIES &amp; ARCHITECTURE</div>
+        <div class="panel-tags" id="panel-tags"></div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button class="btn-ghost" id="panel-return" type="button">← Return to Galaxy</button>
+    </div>
+  </aside>
+
+  <!-- Main Scrollable Portfolio Content -->
+  <main class="portfolio-shell" id="portfolio-shell">
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="status-dot"></span>// FOURTH-YEAR BSIT · FOUNDATION UNIVERSITY DUMAGUETE</div>
+          <h1 class="hero-name">JHEMUEL LLOYD<br><span>DULLA</span></h1>
+          <div class="hero-role">FRONTEND DEVELOPER · WITH BACKEND</div>
+          <p class="hero-tagline">
+            <span class="script-accent">“Turning ideas into clean web interfaces &amp; reliable systems.”</span>
+          </p>
+          <p class="hero-bio">
+            I primarily craft responsive, interactive frontend interfaces and dashboards — with supporting backend experience in APIs and databases. I’m seeking an OJT opportunity in frontend or web development.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn-primary" id="explore-btn" type="button">
+              <span>EXPLORE MY UNIVERSE</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <a class="btn-secondary" href="resume/resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <strong data-count="4">4</strong>
+              <span>Certifications<br>earned</span>
+            </div>
+            <div class="stat-card">
+              <strong data-count="1">1</strong>
+              <span>Capstone<br>project</span>
+            </div>
+            <div class="stat-card">
+              <strong data-count="4" data-suffix="th">4th</strong>
+              <span>Year<br>BSIT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="portrait-orbit-ring ring-outer" aria-hidden="true"><span class="sat-dot"></span></div>
+          <div class="portrait-orbit-ring ring-inner" aria-hidden="true"><span class="sat-dot sat-crimson"></span></div>
+          <div class="profile-3d-stage" id="profile-3d-card" aria-label="Interactive 3D Orbital Core Pass — drag to sway or click to flip">
+            <div class="profile-3d-inner" id="profile-3d-inner">
+              <!-- Front Face -->
+              <div class="core-face core-front">
+                <div class="portrait-frame">
+                  <div class="pass-top-bar">
+                    <span class="pass-code">JD // PH</span>
+                    <span class="pass-live"><i class="avail-dot"></i>OJT READY</span>
+                  </div>
+                  <img class="portrait" src="images/profile.png" alt="Jhemuel Lloyd Dulla wearing a black polo shirt" width="1086" height="1448" fetchpriority="high" draggable="false">
+                  <div class="portrait-glare" id="profile-glare" aria-hidden="true"></div>
+                  <div class="portrait-vignette" aria-hidden="true"></div>
+                  <div class="pass-bottom-caption">
+                    <span class="pass-name">JHEMUEL LLOYD DULLA</span>
+                    <span class="pass-sub">FRONTEND DEVELOPER · WITH BACKEND</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face (Core Telemetry Dossier) -->
+              <div class="core-face core-back">
+                <div class="core-back-card">
+                  <div class="pass-top-bar">
+                    <span class="pass-code">// CORE TELEMETRY</span>
+                    <span class="pass-code">BSIT · FU</span>
+                  </div>
+                  <h3 class="back-name">Jhemuel Lloyd Dulla</h3>
+                  <p class="back-role">Frontend Developer (with Backend)</p>
+                  <p class="back-bio">
+                    Focused on building responsive, interactive user interfaces with HTML, CSS, and JavaScript — backed by practical experience in PHP, CodeIgniter 4, MySQL, and REST APIs.
+                  </p>
+                  <div class="back-meta">
+                    <div><span>EDUCATION</span><strong>Foundation University</strong></div>
+                    <div><span>LOCATION</span><strong>Dumaguete, PH</strong></div>
+                    <div><span>STATUS</span><strong class="text-emerald">Open for OJT</strong></div>
+                  </div>
+                  <div class="back-actions">
+                    <button class="back-btn copy-link" type="button" data-copy="jhemuellloyddulla012@gmail.com">Copy Email</button>
+                    <a class="back-btn back-btn-accent" href="resume/resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+                  </div>
+                  <div class="back-flip-note">Click card to flip back ↺</div>
+                </div>
+              </div>
+            </div>
+            <div class="core-hint-pill" aria-hidden="true">
+              <span class="badge-dot"></span>
+              <span>Drag to sway · Click to flip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY TOOLKIT — Tools I work with Marquee -->
+      <div class="wrap toolkit-wrap">
+        <div class="toolkit-bar" aria-label="My toolkit — tools I work with">
+          <div class="toolkit-head">
+            <span class="toolkit-kicker">MY TOOLKIT</span>
+            <strong class="toolkit-title">Tools I work with</strong>
+          </div>
+          <div class="toolkit-divider" aria-hidden="true"></div>
+          <div class="toolkit-viewport">
+            <div class="toolkit-track">
+              <div class="toolkit-group">
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="7" fill="#777bb4"/><text x="12" y="14.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700" font-family="Space Grotesk,sans-serif">php</text></svg>
+                  <span>PHP</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.5c.8 2.8-1.4 4.6-2.4 6.2-.9 1.4-.6 3 .6 3.7.4-1.2 1.4-2 2.4-2.5 2.4 1.6 3.8 4 3.8 6.5 0 3.1-2.4 5.1-5.5 5.1S6 19.3 6 16.1c0-3.2 2.1-5.8 4.2-8.2 1.3-1.5 2.1-3.1 2.4-5.4z" fill="#dd4814"/></svg>
+                  <span>CodeIgniter 4</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="#8faec9" stroke-width="1.8"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" fill="none" stroke="#8faec9" stroke-width="1.8"/><path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" fill="none" stroke="#d9a441" stroke-width="1.8"/></svg>
+                  <span>MySQL</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h10v4a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-4z" fill="none" stroke="#c8553d" stroke-width="1.8"/><path d="M16 12h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#c8553d" stroke-width="1.8"/><path d="M9 7.5c0-1.5 1.5-2 1.5-3.5M12.5 7.5c0-1.5 1.5-2 1.5-3.5" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span>Java</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.3" fill="#d9a441"/><circle cx="18" cy="6.5" r="2.3" fill="#8faec9"/><circle cx="18" cy="17.5" r="2.3" fill="#c8553d"/><path d="M8.1 11l7.8-3.6M8.1 13l7.8 3.6" stroke="#9a9894" stroke-width="1.6"/></svg>
+                  <span>REST APIs</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 17.5 8.2 4.5l3.6 6.8L16 7.5l2.5 10-6.5 3.8z" fill="#e29a3b"/><path d="M5.5 17.5 16 7.5l2.5 10-6.5 3.8z" fill="#f0c975" opacity="0.85"/></svg>
+                  <span>Firebase</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#d9a441"/><text x="14.5" y="17.2" text-anchor="middle" fill="#09090b" font-size="9" font-weight="800" font-family="Space Grotesk,sans-serif">JS</text></svg>
+                  <span>JavaScript</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3" transform="rotate(45 12 12)" fill="#c8553d"/><circle cx="12" cy="9" r="1.6" fill="#fff"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/><circle cx="15.5" cy="12" r="1.6" fill="#fff"/><path d="M12 10.6v3.3M13.1 9.9l1.4 1.3" stroke="#fff" stroke-width="1.4"/></svg>
+                  <span>Git / GitHub</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M14 5l-4 14" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>SQL &amp; PDO</span>
+                </span>
+                <span class="tool-sep" aria-hidden="true"></span>
+              </div>
+              <div class="toolkit-group" aria-hidden="true">
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="7" fill="#777bb4"/><text x="12" y="14.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700" font-family="Space Grotesk,sans-serif">php</text></svg>
+                  <span>PHP</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><path d="M12.6 2.5c.8 2.8-1.4 4.6-2.4 6.2-.9 1.4-.6 3 .6 3.7.4-1.2 1.4-2 2.4-2.5 2.4 1.6 3.8 4 3.8 6.5 0 3.1-2.4 5.1-5.5 5.1S6 19.3 6 16.1c0-3.2 2.1-5.8 4.2-8.2 1.3-1.5 2.1-3.1 2.4-5.4z" fill="#dd4814"/></svg>
+                  <span>CodeIgniter 4</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="#8faec9" stroke-width="1.8"/><path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" fill="none" stroke="#8faec9" stroke-width="1.8"/><path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" fill="none" stroke="#d9a441" stroke-width="1.8"/></svg>
+                  <span>MySQL</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><path d="M6 11h10v4a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-4z" fill="none" stroke="#c8553d" stroke-width="1.8"/><path d="M16 12h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#c8553d" stroke-width="1.8"/><path d="M9 7.5c0-1.5 1.5-2 1.5-3.5M12.5 7.5c0-1.5 1.5-2 1.5-3.5" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span>Java</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.3" fill="#d9a441"/><circle cx="18" cy="6.5" r="2.3" fill="#8faec9"/><circle cx="18" cy="17.5" r="2.3" fill="#c8553d"/><path d="M8.1 11l7.8-3.6M8.1 13l7.8 3.6" stroke="#9a9894" stroke-width="1.6"/></svg>
+                  <span>REST APIs</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><path d="M5.5 17.5 8.2 4.5l3.6 6.8L16 7.5l2.5 10-6.5 3.8z" fill="#e29a3b"/><path d="M5.5 17.5 16 7.5l2.5 10-6.5 3.8z" fill="#f0c975" opacity="0.85"/></svg>
+                  <span>Firebase</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#d9a441"/><text x="14.5" y="17.2" text-anchor="middle" fill="#09090b" font-size="9" font-weight="800" font-family="Space Grotesk,sans-serif">JS</text></svg>
+                  <span>JavaScript</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3" transform="rotate(45 12 12)" fill="#c8553d"/><circle cx="12" cy="9" r="1.6" fill="#fff"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/><circle cx="15.5" cy="12" r="1.6" fill="#fff"/><path d="M12 10.6v3.3M13.1 9.9l1.4 1.3" stroke="#fff" stroke-width="1.4"/></svg>
+                  <span>Git / GitHub</span>
+                </span>
+                <span class="tool-sep"></span>
+                <span class="tool-item">
+                  <svg class="tool-svg" viewBox="0 0 24 24"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M14 5l-4 14" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>SQL &amp; PDO</span>
+                </span>
+                <span class="tool-sep"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALAXY / PROJECTS SECTION (Asymmetric Cosmic Bento + Tilted App Windows) -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">// PLANETARY SYSTEM</div>
+            <h2>Projects in <span>Orbit</span></h2>
+          </div>
+          <button class="btn-secondary" id="launch-galaxy-btn" type="button">Launch 3D Galaxy View ↗</button>
+        </div>
+
+        <div class="planet-cards bento-projects">
+          <article class="planet-card planet-featured" data-project="synapse" tabindex="0" role="button" aria-label="Inspect Planet 01 SYNAPSE">
+            <div class="featured-copy">
+              <div class="planet-card-top">
+                <span class="planet-num" style="--accent:#e5c889">// PLANET 01 · CAPSTONE · EARTH-CLASS</span>
+                <span class="planet-orb orb-synapse" aria-hidden="true"></span>
+              </div>
+              <h3>SYNAPSE</h3>
+              <p>Built SYNAPSE backend modules using CodeIgniter 4, PHP, and MySQL. Worked on REST APIs, authentication, database design, RBAC, audit logs, and sensitive record protection. Collaborated with DEV CORE using Git/GitHub.</p>
+              <div class="chip-row">
+                <span>CodeIgniter 4</span><span>PHP</span><span>MySQL</span><span>REST APIs</span><span>RBAC</span><span>Audit Logs</span>
+              </div>
+              <div class="card-cta">Inspect Planet &amp; Promo Video →</div>
+            </div>
+            <div class="browser-mockup tilt-right">
+              <div class="browser-bar">
+                <span class="b-dots"><i></i><i></i><i></i></span>
+                <span class="b-url">synapse / clinic-appointments</span>
+              </div>
+              <div class="planet-preview">
+                <img src="images/synapse/poster.jpg" alt="SYNAPSE promotional poster" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="planet-card" data-project="sales-inventory" tabindex="0" role="button" aria-label="Inspect Planet 02 Sales & Inventory System">
+            <div class="planet-card-top">
+              <span class="planet-num" style="--accent:#c8553d">// PLANET 02 · MARS-CLASS</span>
+              <span class="planet-orb orb-sales" aria-hidden="true"></span>
+            </div>
+            <div class="browser-mockup tilt-left">
+              <div class="browser-bar">
+                <span class="b-dots"><i></i><i></i><i></i></span>
+                <span class="b-url">northwind / sales-inventory</span>
+              </div>
+              <div class="planet-preview">
+                <img src="images/sales-inventory/1-SaleReportGenerate.PNG" alt="Dashboard of the sales and inventory system" loading="lazy">
+              </div>
+            </div>
+            <h3>Sales &amp; Inventory System</h3>
+            <p>A web application for managing customers, products, orders, inventory, and sales reports using the Northwind database.</p>
+            <div class="chip-row">
+              <span>PHP</span><span>MySQL</span><span>PDO</span>
+            </div>
+            <div class="card-cta">Inspect Planet &amp; 16 Screens →</div>
+          </article>
+
+          <article class="planet-card" data-project="my-flower-shop" tabindex="0" role="button" aria-label="Inspect Planet 03 My Flower Shop">
+            <div class="planet-card-top">
+              <span class="planet-num" style="--accent:#d9a441">// PLANET 03 · SATURN-CLASS</span>
+              <span class="planet-orb orb-flower" aria-hidden="true"></span>
+            </div>
+            <div class="browser-mockup tilt-right">
+              <div class="browser-bar">
+                <span class="b-dots"><i></i><i></i><i></i></span>
+                <span class="b-url">flowershop / seller-analytics</span>
+              </div>
+              <div class="planet-preview">
+                <img src="images/my-flower-shop/1-seller-analytics.jpg" alt="Seller analytics dashboard" loading="lazy">
+              </div>
+            </div>
+            <h3>My Flower Shop</h3>
+            <p>An online flower shop with separate buyer, seller, and rider dashboards, Firebase login, and GCash payment options.</p>
+            <div class="chip-row">
+              <span>PHP</span><span>MySQL</span><span>Firebase</span><span>JavaScript</span>
+            </div>
+            <div class="card-cta">Inspect Planet &amp; 6 Screens →</div>
+          </article>
+
+          <article class="planet-card" data-project="jarvis-assistant" tabindex="0" role="button" aria-label="Inspect Planet 04 J.A.R.V.I.S. Neural Command">
+            <div class="planet-card-top">
+              <span class="planet-num" style="--accent:#f0c975">// PLANET 04 · AI ASSISTANT · NEURAL CORE</span>
+              <span class="planet-orb orb-jarvis" aria-hidden="true"></span>
+            </div>
+            <div class="browser-mockup tilt-left jarvis-mockup">
+              <div class="browser-bar">
+                <span class="b-dots"><i></i><i></i><i></i></span>
+                <span class="b-url">jarvis / neural-command-hud</span>
+              </div>
+              <div class="planet-preview">
+                <img src="images/jarvis/jarvis-hud.jpg" alt="J.A.R.V.I.S. Neural Command HUD with golden neural core" loading="lazy">
+              </div>
+            </div>
+            <h3>J.A.R.V.I.S. Neural Command</h3>
+            <p>Full-stack AI personal assistant with a React + Vite Sci-Fi HUD and a Java 21 + Spring Boot 3 backend powered by Google Gemini Function Calling.</p>
+            <div class="chip-row">
+              <span>React 19</span><span>Java 21</span><span>Spring Boot 3</span><span>Gemini API</span>
+            </div>
+            <div class="card-cta">Inspect Planet &amp; Narrated Demo →</div>
+          </article>
+
+          <article class="planet-card" data-project="pulsewatch" tabindex="0" role="button" aria-label="Inspect Planet 05 PulseWatch">
+            <div class="planet-card-top">
+              <span class="planet-num" style="--accent:#6ee7b7">// PLANET 05 · OBSERVABILITY · SIGNAL WORLD</span>
+              <span class="planet-orb orb-pulsewatch" aria-hidden="true"></span>
+            </div>
+            <div class="browser-mockup tilt-right">
+              <div class="browser-bar">
+                <span class="b-dots"><i></i><i></i><i></i></span>
+                <span class="b-url">pulsewatch / ops-dashboard</span>
+              </div>
+              <div class="planet-preview">
+                <img src="images/pulsewatch/poster.jpg" alt="PulseWatch Ops Dashboard and uptime monitoring view" loading="lazy">
+              </div>
+            </div>
+            <h3>PulseWatch</h3>
+            <p>Full-stack API &amp; website uptime monitoring platform with scheduled health checks, automatic incident detection, HMAC-SHA256 webhooks, and a Public Status Page.</p>
+            <div class="chip-row">
+              <span>React 19</span><span>Java 21</span><span>Spring Boot 3</span><span>Webhooks</span>
+            </div>
+            <div class="card-cta">Inspect Planet &amp; Narrated Demo →</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME — THE CENTRAL SUN -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">// THE CENTRAL SUN</div>
+            <h2>About <span>Me</span></h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-identity">
+            <div class="about-profile-row">
+              <div class="avatar-deck">
+                <img class="about-avatar" src="images/profile.png" alt="Jhemuel Lloyd Dulla" loading="lazy">
+              </div>
+              <div>
+                <h3>Jhemuel Lloyd Dulla</h3>
+                <div class="about-role">Frontend Developer · With Backend</div>
+                <div class="about-edu">BS Information Technology · Fourth Year<br>Foundation University Dumaguete</div>
+              </div>
+            </div>
+            <p class="about-text">
+              I'm a fourth-year BSIT student at Foundation University Dumaguete focused primarily on frontend and web interface development, with supporting backend experience in PHP, CodeIgniter 4, MySQL, and REST APIs. I enjoy crafting responsive, intuitive dashboards and connecting them cleanly to reliable server-side logic.
+            </p>
+            <p class="about-text">
+              My goal is to contribute to a real-world engineering team through an OJT placement in frontend or web development while continuing to sharpen my UI craft and supporting backend skills.
+            </p>
+            <div class="about-focus-pills">
+              <span>Frontend &amp; Dashboards</span>
+              <span>REST APIs &amp; SQL</span>
+              <span>Dumaguete, PH</span>
+            </div>
+
+            <div class="about-quote">
+              <div class="quote-copy">
+                <p>“Good software is not just what users see. It is what holds it together.”</p>
+                <span class="sig">Jhemuel</span>
+              </div>
+              <div class="astro-coder" aria-hidden="true">
+                <svg class="coder-svg" viewBox="0 0 124 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Floating Code Particles -->
+                  <g class="code-float">
+                    <text x="74" y="20" fill="#f0c975" font-size="9" font-family="JetBrains Mono,monospace">&lt;/&gt;</text>
+                    <text x="95" y="34" fill="#7eb6e6" font-size="8" font-family="JetBrains Mono,monospace">{ }</text>
+                    <text x="64" y="32" fill="#c8553d" font-size="8" font-family="JetBrains Mono,monospace">API</text>
+                  </g>
+                  <!-- Holographic Laptop -->
+                  <g class="coder-laptop">
+                    <rect x="66" y="42" width="38" height="24" rx="4" fill="#12151e" stroke="#d9a441" stroke-width="1.6"/>
+                    <line x1="72" y1="49" x2="88" y2="49" stroke="#f0c975" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="72" y1="54" x2="96" y2="54" stroke="#7eb6e6" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="72" y1="59" x2="84" y2="59" stroke="#c8553d" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M60 66 L110 66 L104 71 L66 71 Z" fill="#2b2c33" stroke="#9a9894" stroke-width="1.1"/>
+                  </g>
+                  <!-- Floating Astronaut Coder -->
+                  <g class="coder-astro">
+                    <rect x="14" y="42" width="28" height="24" rx="7" fill="#6e2418"/>
+                    <rect x="18" y="44" width="26" height="26" rx="10" fill="#ece8e0" stroke="#9a9894" stroke-width="1.3"/>
+                    <!-- Typing Arms -->
+                    <g class="typing-arms">
+                      <path d="M44 52 C52 54, 58 58, 64 62" stroke="#ece8e0" stroke-width="5.5" stroke-linecap="round"/>
+                      <circle cx="64" cy="62" r="3" fill="#c8553d"/>
+                    </g>
+                    <rect x="20" y="40" width="22" height="5" rx="2.5" fill="#c8553d"/>
+                    <circle cx="31" cy="29" r="14.5" fill="#f2f0ec" stroke="#9a9894" stroke-width="1.4"/>
+                    <rect x="21" y="21" width="21" height="15" rx="7.5" fill="#12151e" stroke="#d9a441" stroke-width="1.8"/>
+                    <g class="astro-eyes">
+                      <circle cx="29" cy="28.5" r="1.8" fill="#f0c975"/>
+                      <circle cx="37" cy="28.5" r="1.8" fill="#f0c975"/>
+                    </g>
+                    <path d="M31 32.5 Q33.5 34.5 36 32.5" stroke="#f0c975" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card about-process">
+            <div class="process-top">
+              <div>
+                <div class="panel-label">// ENGINEERING WORKFLOW</div>
+                <h3>How I Build Reliable Systems</h3>
+                <div class="builder-status" id="builder-status">// STEP 03 · BUILDING SYSTEM...</div>
+              </div>
+              <div class="astro-builder" id="astro-builder" aria-hidden="true">
+                <svg class="builder-svg" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Mini Server / System Module Being Built -->
+                  <rect x="68" y="34" width="40" height="44" rx="7" fill="#121318" stroke="#9a9894" stroke-width="1.6"/>
+                  <rect x="74" y="41" width="28" height="8" rx="2.5" fill="#1d1e25" stroke="rgba(217,164,65,0.4)" stroke-width="1"/>
+                  <circle class="led led-1" cx="79" cy="45" r="1.8" fill="#7eb6e6"/>
+                  <circle class="led led-2" cx="85" cy="45" r="1.8" fill="#f0c975"/>
+                  <rect x="74" y="53" width="28" height="8" rx="2.5" fill="#1d1e25" stroke="rgba(210,204,196,0.2)" stroke-width="1"/>
+                  <circle class="led led-3" cx="79" cy="57" r="1.8" fill="#c8553d"/>
+                  <circle class="led led-2" cx="85" cy="57" r="1.8" fill="#6ee7b7"/>
+                  <rect x="74" y="65" width="28" height="7" rx="2" fill="#1d1e25"/>
+                  <!-- Sparks -->
+                  <g class="build-sparks">
+                    <line x1="67" y1="36" x2="62" y2="29" stroke="#f0c975" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="72" y1="31" x2="73" y2="23" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="77" y1="33" x2="83" y2="27" stroke="#c8553d" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                  <!-- Floating Astronaut Builder -->
+                  <g class="builder-body">
+                    <!-- Backpack -->
+                    <rect x="14" y="42" width="32" height="24" rx="7" fill="#6e2418"/>
+                    <!-- Suit Torso -->
+                    <rect x="19" y="44" width="28" height="26" rx="10" fill="#ece8e0" stroke="#9a9894" stroke-width="1.4"/>
+                    <!-- Chest Lights -->
+                    <rect x="25" y="51" width="14" height="8" rx="2.5" fill="#18181d"/>
+                    <circle cx="29" cy="55" r="1.5" fill="#c8553d"/>
+                    <circle cx="35" cy="55" r="1.5" fill="#f0c975"/>
+                    <!-- Left Arm -->
+                    <path d="M19 50 C12 52, 12 60, 17 63" stroke="#ece8e0" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Wrench Arm -->
+                    <g class="builder-arm">
+                      <path d="M47 50 C54 48, 58 44, 62 41" stroke="#ece8e0" stroke-width="6" stroke-linecap="round"/>
+                      <circle cx="62" cy="41" r="3.4" fill="#c8553d"/>
+                      <!-- Wrench -->
+                      <path d="M62 41 L71 36" stroke="#d9a441" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M70 33 C73 32, 75 35, 73 38" stroke="#f0c975" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+                    <!-- Collar -->
+                    <rect x="21" y="40" width="24" height="5.5" rx="2.7" fill="#c8553d"/>
+                    <!-- Helmet -->
+                    <circle cx="33" cy="29" r="15.5" fill="#f2f0ec" stroke="#9a9894" stroke-width="1.5"/>
+                    <!-- Visor -->
+                    <rect x="22" y="21" width="23" height="16" rx="8" fill="#12151e" stroke="#d9a441" stroke-width="1.8"/>
+                    <!-- Focused Eyes -->
+                    <g class="astro-eyes">
+                      <circle cx="30" cy="29" r="2" fill="#f0c975"/>
+                      <circle cx="39" cy="29" r="2" fill="#f0c975"/>
+                    </g>
+                    <path d="M32 33 Q35 35 38 33" stroke="#f0c975" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="workflow-pipeline" id="workflow-pipeline">
+              <div class="pipeline-rail" aria-hidden="true">
+                <div class="pipeline-fill" id="pipeline-fill"></div>
+                <div class="pipeline-orb" id="pipeline-orb"></div>
+              </div>
+              <ol class="workflow-steps" id="workflow-steps">
+                <li class="active-step" data-step="0" data-status="// STEP 01 · CLARIFYING REQUIREMENTS...">
+                  <span class="step-num">01</span>
+                  <div>
+                    <b>Understand</b>
+                    <span>Clarify the problem, users, and data involved.</span>
+                  </div>
+                </li>
+                <li data-step="1" data-status="// STEP 02 · DESIGNING SCHEMA &amp; APIS...">
+                  <span class="step-num">02</span>
+                  <div>
+                    <b>Design</b>
+                    <span>Plan the database schema and API endpoints.</span>
+                  </div>
+                </li>
+                <li data-step="2" data-status="// STEP 03 · BUILDING SERVER MODULES...">
+                  <span class="step-num">03</span>
+                  <div>
+                    <b>Build</b>
+                    <span>Write clean, working server-side code.</span>
+                  </div>
+                </li>
+                <li data-step="3" data-status="// STEP 04 · TESTING EDGE CASES &amp; SECURITY...">
+                  <span class="step-num">04</span>
+                  <div>
+                    <b>Test</b>
+                    <span>Check endpoints, edge cases, and security.</span>
+                  </div>
+                </li>
+                <li data-step="4" data-status="// STEP 05 · DEPLOYING &amp; DOCUMENTING...">
+                  <span class="step-num">05</span>
+                  <div>
+                    <b>Deliver</b>
+                    <span>Deploy, document, and hand over.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Rocket Launch Trajectory Bento Card -->
+        <div class="glass-card edu-card">
+          <div class="edu-head">
+            <div>
+              <div class="panel-label">// ACADEMIC LAUNCH TRAJECTORY</div>
+              <h3>Educational Journey</h3>
+            </div>
+            <span class="edu-pill" id="rocket-stage-pill">ALT 04 · COLLEGE ORBIT</span>
+          </div>
+
+          <div class="rocket-journey" id="rocket-journey">
+            <!-- Vertical Rocket Launch Rail -->
+            <div class="rocket-track" aria-hidden="true">
+              <div class="rocket-trail-line"></div>
+              <div class="rocket-ship" id="edu-rocket" style="--rocket-y: 12%">
+                <svg class="rocket-svg" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Exhaust Flame -->
+                  <g class="rocket-flame">
+                    <path d="M24 68 Q32 94 40 68 Z" fill="#c8553d"/>
+                    <path d="M27 68 Q32 86 37 68 Z" fill="#f0c975"/>
+                  </g>
+                  <!-- Left & Right Fins -->
+                  <path d="M20 52 L10 66 L22 64 Z" fill="#c8553d"/>
+                  <path d="M44 52 L54 66 L42 64 Z" fill="#c8553d"/>
+                  <!-- Rocket Thruster Nozzle -->
+                  <rect x="25" y="62" width="14" height="6" rx="2" fill="#4b4a48"/>
+                  <!-- Rocket Hull -->
+                  <path d="M32 6 C42 18, 45 36, 44 62 L20 62 C19 36, 22 18, 32 6 Z" fill="#ece8e0" stroke="#9a9894" stroke-width="1.5"/>
+                  <!-- Nose Cone -->
+                  <path d="M32 6 C37 12, 40 19, 41.5 24 L22.5 24 C24 19, 27 12, 32 6 Z" fill="#c8553d"/>
+                  <!-- Gold Stripe -->
+                  <rect x="21" y="54" width="22" height="4" fill="#d9a441"/>
+                  <!-- Porthole Window -->
+                  <circle cx="32" cy="38" r="7.5" fill="#12151e" stroke="#d9a441" stroke-width="2.2"/>
+                  <circle cx="32" cy="38" r="4.5" fill="#7eb6e6" opacity="0.75"/>
+                  <circle cx="30" cy="36" r="1.5" fill="#ffffff" opacity="0.9"/>
+                </svg>
+              </div>
+              <div class="launchpad-base"></div>
+            </div>
+
+            <!-- Ascending Stages (Top = Highest / Current College -> Bottom = Launchpad Elementary) -->
+            <ol class="edu-timeline rocket-stages" id="edu-stages">
+              <li class="edu-stop edu-current" data-rocket-y="10" data-alt="ALT 04 · COLLEGE ORBIT">
+                <span class="edu-node" aria-hidden="true"></span>
+                <span class="edu-level">STAGE 04 · COLLEGE (CURRENT)</span>
+                <strong>Foundation University Dumaguete</strong>
+                <span class="edu-detail">BS Information Technology · 4th Year</span>
+              </li>
+              <li class="edu-stop" data-rocket-y="37" data-alt="ALT 03 · SENIOR HIGH">
+                <span class="edu-node" aria-hidden="true"></span>
+                <span class="edu-level">STAGE 03 · SENIOR HIGH</span>
+                <strong>Systems Plus College</strong>
+                <span class="edu-detail">Senior High School</span>
+              </li>
+              <li class="edu-stop" data-rocket-y="63" data-alt="ALT 02 · HIGH SCHOOL">
+                <span class="edu-node" aria-hidden="true"></span>
+                <span class="edu-level">STAGE 02 · HIGH SCHOOL</span>
+                <strong>Maria Clara High School</strong>
+                <span class="edu-detail">Junior High School</span>
+              </li>
+              <li class="edu-stop" data-rocket-y="88" data-alt="ALT 01 · LAUNCHPAD">
+                <span class="edu-node" aria-hidden="true"></span>
+                <span class="edu-level">STAGE 01 · ELEMENTARY</span>
+                <strong>Eulogio Rodriguez Elementary School</strong>
+                <span class="edu-detail">Primary Education · Launchpad</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS — CONSTELLATION SYSTEM -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">// STAR CHART</div>
+            <h2>Skills <span>Constellation</span></h2>
+          </div>
+          <div class="constellation-filters" role="group" aria-label="Filter skill constellations">
+            <button class="const-filter active" type="button" data-group="all" aria-pressed="true">All</button>
+            <button class="const-filter" type="button" data-group="Backend Core" aria-pressed="false"><i style="--c:#7eb6e6"></i>Backend Core</button>
+            <button class="const-filter" type="button" data-group="Web & APIs" aria-pressed="false"><i style="--c:#d9a441"></i>Web &amp; APIs</button>
+            <button class="const-filter" type="button" data-group="Systems & IT" aria-pressed="false"><i style="--c:#c8553d"></i>Systems &amp; IT</button>
+          </div>
+        </div>
+
+        <div class="glass-card constellation-box" id="constellation-box">
+          <svg class="constellation-svg" id="constellation-svg" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="constellation-nodes" id="constellation-nodes"></div>
+          <div class="constellation-guide" id="constellation-guide">
+            <div class="astro-avatar" id="astro-avatar" aria-hidden="true">
+              <svg class="astro-svg" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Antenna -->
+                <line x1="42" y1="15" x2="42" y2="7" stroke="#9a9894" stroke-width="2.5" stroke-linecap="round"/>
+                <circle class="astro-antenna-dot" cx="42" cy="6" r="3.5" fill="#f0c975"/>
+                <!-- Backpack -->
+                <rect x="20" y="42" width="44" height="24" rx="8" fill="#6e2418"/>
+                <!-- Body / Suit -->
+                <rect x="25" y="44" width="34" height="28" rx="12" fill="#ece8e0" stroke="#9a9894" stroke-width="1.5"/>
+                <!-- Chest Panel -->
+                <rect x="33" y="51" width="18" height="10" rx="3" fill="#18181d"/>
+                <circle cx="38" cy="56" r="2" fill="#c8553d"/>
+                <circle cx="43" cy="56" r="2" fill="#f0c975"/>
+                <circle cx="48" cy="56" r="2" fill="#7eb6e6"/>
+                <!-- Left Arm -->
+                <path d="M25 50 C17 52, 16 61, 21 64" stroke="#ece8e0" stroke-width="7" stroke-linecap="round"/>
+                <!-- Waving Right Arm -->
+                <g class="astro-arm">
+                  <path d="M59 50 C67 46, 72 38, 69 31" stroke="#ece8e0" stroke-width="7" stroke-linecap="round"/>
+                  <circle cx="69" cy="30" r="4" fill="#c8553d"/>
+                </g>
+                <!-- Collar Ring -->
+                <rect x="27" y="40" width="30" height="6" rx="3" fill="#c8553d"/>
+                <!-- Helmet -->
+                <circle cx="42" cy="28" r="18" fill="#f2f0ec" stroke="#9a9894" stroke-width="1.6"/>
+                <!-- Visor -->
+                <rect x="28" y="18" width="28" height="19" rx="9.5" fill="#12151e" stroke="#d9a441" stroke-width="2"/>
+                <!-- Visor Glint -->
+                <path d="M32 22 C35 20, 41 20, 45 21" stroke="#f0c975" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                <!-- Cute Eyes -->
+                <g class="astro-eyes">
+                  <circle cx="36" cy="28" r="2.3" fill="#f0c975"/>
+                  <circle cx="48" cy="28" r="2.3" fill="#f0c975"/>
+                </g>
+                <!-- Cute Smile / Talk Mouth -->
+                <path class="astro-mouth" d="M39 32 Q42 35 45 32" stroke="#f0c975" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="constellation-tooltip" id="constellation-tooltip" role="status" aria-live="polite">
+              <strong id="tip-title">Hover or select a star</strong>
+              <span id="tip-desc">Explore how each technology connects across my backend and systems skillset.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICATIONS — COSMIC ACHIEVEMENTS -->
+    <section class="section" id="certs">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">// COSMIC ACHIEVEMENTS</div>
+            <h2><span>Certifications</span></h2>
+          </div>
+          <div class="astro-trophy" aria-hidden="true">
+            <svg class="trophy-svg" viewBox="0 0 110 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Floating Star Trophy -->
+              <g class="star-trophy">
+                <path d="M84 14 L87.5 21 L95 22 L89.5 27.5 L91 35 L84 31.2 L77 35 L78.5 27.5 L73 22 L80.5 21 Z" fill="#f0c975" stroke="#d9a441" stroke-width="1.2"/>
+                <circle cx="84" cy="24" r="14" stroke="rgba(240,201,117,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+              </g>
+              <!-- Mini Floating Astronaut Reaching for Star -->
+              <g class="trophy-astro">
+                <rect x="20" y="34" width="26" height="20" rx="6" fill="#6e2418"/>
+                <rect x="24" y="36" width="22" height="22" rx="8" fill="#ece8e0" stroke="#9a9894" stroke-width="1.2"/>
+                <path d="M24 41 C18 43, 18 50, 22 52" stroke="#ece8e0" stroke-width="5" stroke-linecap="round"/>
+                <!-- Raised Arm -->
+                <g class="astro-arm-reach">
+                  <path d="M46 40 C54 36, 60 30, 64 25" stroke="#ece8e0" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="64" cy="24" r="3" fill="#c8553d"/>
+                </g>
+                <rect x="26" y="33" width="18" height="4.5" rx="2" fill="#c8553d"/>
+                <circle cx="35" cy="24" r="12.5" fill="#f2f0ec" stroke="#9a9894" stroke-width="1.3"/>
+                <rect x="26" y="17" width="18" height="13" rx="6.5" fill="#12151e" stroke="#d9a441" stroke-width="1.6"/>
+                <g class="astro-eyes">
+                  <circle cx="32" cy="23.5" r="1.6" fill="#f0c975"/>
+                  <circle cx="39" cy="23.5" r="1.6" fill="#f0c975"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="certs-grid">
+          <article class="glass-card cert-card cert-float-1">
+            <div class="cert-top-row">
+              <div class="cert-badge">SECURITY</div>
+              <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3z" fill="none" stroke="#c8553d" stroke-width="1.8"/><path d="m9.5 12 1.8 1.8 3.5-3.8" fill="none" stroke="#f0c975" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Cyber Threat Management</h3>
+            <p class="cert-date">Completed 16 Mar 2025</p>
+            <div class="cert-issuer">Cisco Networking Academy</div>
+          </article>
+
+          <a class="glass-card cert-card cert-linked cert-float-2" href="https://philnits.org/passers-ip/" target="_blank" rel="noopener noreferrer">
+            <div class="cert-top-row">
+              <div class="cert-badge">NATIONAL IT</div>
+              <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="5" fill="none" stroke="#f0c975" stroke-width="1.8"/><path d="m9 14.5-1.5 6.5 4.5-2.5 4.5 2.5-1.5-6.5" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>PhilNITS Level 1</h3>
+            <p class="cert-date">Passed 25 Oct 2026</p>
+            <div class="cert-issuer">PhilNITS</div>
+            <span class="cert-ext">View official passers list <span aria-hidden="true">↗</span></span>
+          </a>
+
+          <article class="glass-card cert-card cert-float-3">
+            <div class="cert-top-row">
+              <div class="cert-badge">PROGRAMMING</div>
+              <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6.5l-3 11" fill="none" stroke="#f0c975" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Java (Basic)</h3>
+            <p class="cert-date">Verified skill certificate</p>
+            <div class="cert-issuer">HackerRank</div>
+          </article>
+
+          <article class="glass-card cert-card cert-float-4">
+            <div class="cert-top-row">
+              <div class="cert-badge">DATABASES</div>
+              <svg class="cert-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" fill="none" stroke="#7eb6e6" stroke-width="1.8"/><path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11" fill="none" stroke="#7eb6e6" stroke-width="1.8"/><path d="M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" fill="none" stroke="#f0c975" stroke-width="1.6"/></svg>
+            </div>
+            <h3>SQL (Basic)</h3>
+            <p class="cert-date">Verified skill certificate</p>
+            <div class="cert-issuer">HackerRank</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT — SEND A SIGNAL -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="glass-card contact-panel">
+          <div class="contact-intro">
+            <div class="contact-top-row">
+              <div>
+                <div class="section-kicker">// SUBSPACE TRANSMISSION</div>
+                <h2>Send a <span>Signal</span></h2>
+              </div>
+              <div class="astro-comms" id="astro-comms" aria-hidden="true">
+                <svg class="comms-svg" viewBox="0 0 116 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Expanding Radio Signal Waves -->
+                  <g class="signal-waves">
+                    <path class="wave w1" d="M76 26 A12 12 0 0 1 76 44" stroke="#f0c975" stroke-width="2" stroke-linecap="round"/>
+                    <path class="wave w2" d="M84 20 A20 20 0 0 1 84 50" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="wave w3" d="M92 14 A28 28 0 0 1 92 56" stroke="#c8553d" stroke-width="1.6" stroke-linecap="round"/>
+                  </g>
+                  <!-- Floating Astronaut with Subspace Dish -->
+                  <g class="comms-astro">
+                    <rect x="16" y="38" width="28" height="22" rx="7" fill="#6e2418"/>
+                    <rect x="20" y="40" width="24" height="24" rx="9" fill="#ece8e0" stroke="#9a9894" stroke-width="1.3"/>
+                    <path d="M20 46 C14 48, 14 56, 18 58" stroke="#ece8e0" stroke-width="5.5" stroke-linecap="round"/>
+                    <!-- Arm Holding Dish -->
+                    <path d="M44 46 C52 44, 56 41, 60 37" stroke="#ece8e0" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="36" r="3.2" fill="#c8553d"/>
+                    <!-- Subspace Transmitter Dish -->
+                    <path d="M62 27 C69 27, 73 35, 68 43 L62 36 Z" fill="#181920" stroke="#d9a441" stroke-width="1.6"/>
+                    <circle class="dish-tip" cx="71" cy="35" r="2.2" fill="#f0c975"/>
+                    <!-- Collar & Helmet -->
+                    <rect x="22" y="36" width="20" height="5" rx="2.5" fill="#c8553d"/>
+                    <circle cx="32" cy="26" r="14" fill="#f2f0ec" stroke="#9a9894" stroke-width="1.4"/>
+                    <rect x="22" y="18" width="21" height="15" rx="7.5" fill="#12151e" stroke="#d9a441" stroke-width="1.8"/>
+                    <g class="astro-eyes">
+                      <circle cx="29" cy="25.5" r="1.8" fill="#f0c975"/>
+                      <circle cx="37" cy="25.5" r="1.8" fill="#f0c975"/>
+                    </g>
+                    <path d="M31 29.5 Q33 31.5 35 29.5" stroke="#f0c975" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <p>
+              I'm looking for an OJT placement in frontend or web development. Reach me by email, phone, or Facebook, or through my HackerRank profile.
+            </p>
+            <div class="avail-pill"><span class="avail-dot"></span>Open for OJT placement</div>
+          </div>
+
+          <div class="contact-links">
+            <a class="signal-link copy-link" href="mailto:jhemuellloyddulla012@gmail.com" data-copy="jhemuellloyddulla012@gmail.com">
+              <span class="sig-label">Email</span>
+              <span class="sig-val">jhemuellloyddulla012@gmail.com</span>
+              <span class="sig-action">Copy</span>
+            </a>
+
+            <a class="signal-link copy-link" href="tel:+639670727280" data-copy="0967 072 7280">
+              <span class="sig-label">Phone</span>
+              <span class="sig-val">0967 072 7280</span>
+              <span class="sig-action">Copy</span>
+            </a>
+
+            <a class="signal-link" href="https://www.facebook.com/jhemuel.dulla.2024" target="_blank" rel="noopener noreferrer">
+              <span class="sig-label">Facebook</span>
+              <span class="sig-val">Jhemuel Dulla</span>
+              <span class="sig-action">Open ↗</span>
+            </a>
+
+            <a class="signal-link" href="https://www.hackerrank.com/profile/jhemuellloyd_du1" target="_blank" rel="noopener noreferrer">
+              <span class="sig-label">HackerRank</span>
+              <span class="sig-val">jhemuellloyd_du1</span>
+              <span class="sig-action">Open ↗</span>
+            </a>
+
+            <div class="signal-link signal-static">
+              <span class="sig-label">Location</span>
+              <span class="sig-val">Dumaguete, Philippines</span>
+              <span class="sig-action">PH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>// © 2026 Jhemuel Lloyd Dulla · Frontend Developer (with Backend).</span>
+        <button class="back-top-btn" id="back-top-btn" type="button" aria-label="Back to top">↑</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
