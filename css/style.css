@@ -733,8 +733,8 @@ body.galaxy-mode .portfolio-shell {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 36px;
-  padding: 96px 0 28px;
+  gap: 28px;
+  padding: 88px 0 20px;
 }
 
 .hero-grid {
@@ -1402,20 +1402,20 @@ body.reduced-motion .toolkit-track {
 
 /* Shared Section Styling */
 .section {
-  padding: 52px 0;
+  padding: 28px 0;
 }
 
 #projects.section {
-  padding-top: 30px;
+  padding-top: 18px;
 }
 
 .section-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .section-kicker {
