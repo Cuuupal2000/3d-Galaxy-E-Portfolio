@@ -729,12 +729,12 @@ body.galaxy-mode .portfolio-shell {
 
 /* Hero Section */
 .hero {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 44px;
-  padding: 100px 0 56px;
+  gap: 36px;
+  padding: 96px 0 28px;
 }
 
 .hero-grid {
@@ -1402,7 +1402,11 @@ body.reduced-motion .toolkit-track {
 
 /* Shared Section Styling */
 .section {
-  padding: 84px 0;
+  padding: 52px 0;
+}
+
+#projects.section {
+  padding-top: 30px;
 }
 
 .section-head {
