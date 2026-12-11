@@ -1,4 +1,4 @@
-﻿# 3D-E-Portfolio
+﻿# 3D-Galaxy-Portfolio
 
 Interactive 3D Galaxy Portfolio for **Jhemuel Lloyd Dulla** — Frontend Developer (with Backend), 4th-year BSIT student at Foundation University Dumaguete.
 
