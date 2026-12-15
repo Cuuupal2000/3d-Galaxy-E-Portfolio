@@ -167,7 +167,7 @@ export const PROJECTS = [
   {
     id: 'my-flower-shop',
     num: '03',
-    planetName: 'My Flower Shop',
+    planetName: 'My Flower Shop (Blossom & Bloom)',
     planetType: 'Ringed Gas Giant',
     designation: 'PLANET 03 // MY FLOWER SHOP',
     orbitRadius: 32,
@@ -177,16 +177,42 @@ export const PROJECTS = [
     tilt: 0.46, // ~26.7 deg Saturn tilt
     hasRings: true,
     accentColor: '#d9a441',
-    role: 'Web Application Developer',
+    role: 'Full-Stack Web Developer',
     highlights: [
-      'Built separate buyer, seller, and rider dashboards',
+      'Redesigned dark botanical theme with Buyer Studio, Seller Studio & Rider Dispatch',
       'Integrated Firebase login for multi-role authentication',
-      'Added GCash payment options backed by PHP & MySQL'
+      'Live order workflow from GCash / Cash on Delivery checkout to rider delivery tracking'
     ],
     summary:
-      'An online flower shop with separate buyer, seller, and rider dashboards, Firebase login, and GCash payment options.',
-    technologies: ['PHP', 'MySQL', 'Firebase', 'JavaScript'],
+      'An online floral marketplace (Blossom & Bloom) with separate buyer, seller, and rider dashboards, Firebase authentication, live order tracking, and GCash / Cash on Delivery payment options.',
+    technologies: ['PHP', 'MySQL', 'Firebase', 'JavaScript', 'HTML/CSS'],
     media: [
+      {
+        type: 'video',
+        src: 'images/my-flower-shop/my-flower-shop-demo.mp4',
+        poster: 'images/my-flower-shop/blossom-2-buyer.png',
+        alt: 'My Flower Shop (Blossom & Bloom) showcase demo video'
+      },
+      {
+        type: 'image',
+        src: 'images/my-flower-shop/blossom-2-buyer.png',
+        alt: 'Blossom & Bloom redesigned Buyer Studio dashboard'
+      },
+      {
+        type: 'image',
+        src: 'images/my-flower-shop/blossom-3-seller.png',
+        alt: 'Blossom & Bloom redesigned Seller Studio & analytics'
+      },
+      {
+        type: 'image',
+        src: 'images/my-flower-shop/blossom-4-rider.png',
+        alt: 'Blossom & Bloom redesigned Rider Dispatch queue'
+      },
+      {
+        type: 'image',
+        src: 'images/my-flower-shop/blossom-1-login.png',
+        alt: 'Blossom & Bloom botanical login screen'
+      },
       {
         type: 'image',
         src: 'images/my-flower-shop/1-seller-analytics.jpg',
