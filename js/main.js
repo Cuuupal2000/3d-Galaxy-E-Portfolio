@@ -637,6 +637,61 @@ gsap.registerPlugin(ScrollTrigger);
     }
   });
 
+  // Randomly Appearing "RECRUIT ME!" Rocket Ship Flight Scheduler
+  const roamingRocket = document.getElementById('roaming-astro');
+  if (roamingRocket) {
+    let flightTimer = null;
+
+    const launchRandomFlyby = () => {
+      if (reducedMotion || document.body.classList.contains('galaxy-mode') || document.hidden) {
+        flightTimer = setTimeout(launchRandomFlyby, 6000);
+        return;
+      }
+
+      const startY = Math.round(16 + Math.random() * 62); // 16vh .. 78vh
+      const deltaY = Math.round((Math.random() - 0.5) * 34); // climb or dive
+      const endY = Math.max(10, Math.min(82, startY + deltaY));
+      const tilt = Math.max(-16, Math.min(14, (endY - startY) * 0.45));
+      const duration = 8.5 + Math.random() * 3.5;
+
+      gsap.killTweensOf(roamingRocket);
+      gsap.set(roamingRocket, {
+        x: -200,
+        y: (startY / 100) * window.innerHeight,
+        rotation: tilt,
+        opacity: 0,
+        scale: window.innerWidth < 680 ? 0.85 : 0.96
+      });
+
+      gsap.to(roamingRocket, {
+        opacity: 0.96,
+        duration: 0.6,
+        ease: 'power1.out'
+      });
+
+      gsap.to(roamingRocket, {
+        x: window.innerWidth + 220,
+        y: (endY / 100) * window.innerHeight,
+        rotation: tilt * 0.6,
+        duration,
+        ease: 'none',
+        onComplete: () => {
+          gsap.set(roamingRocket, { opacity: 0 });
+          const nextDelay = 7000 + Math.random() * 9000;
+          flightTimer = setTimeout(launchRandomFlyby, nextDelay);
+        }
+      });
+    };
+
+    flightTimer = setTimeout(launchRandomFlyby, 3200);
+
+    roamingRocket.addEventListener('click', () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      universe.focusSection('contact');
+      showToast('Signal locked — ready for OJT!');
+    });
+  }
+
   // Initialize interactive Skills Constellation
   initConstellation();
 
