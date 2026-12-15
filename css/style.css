@@ -986,8 +986,25 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 28px;
 }
 
+.core-front {
+  z-index: 2;
+  pointer-events: auto;
+}
+
 .core-back {
   transform: rotateY(180deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.profile-3d-stage.flipped .core-front {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.profile-3d-stage.flipped .core-back {
+  z-index: 3;
+  pointer-events: auto;
 }
 
 .portrait-frame {

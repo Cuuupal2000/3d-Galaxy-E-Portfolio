@@ -429,6 +429,7 @@ gsap.registerPlugin(ScrollTrigger);
       targetRy = 0;
       if (dragDist < 8) {
         isFlipped = !isFlipped;
+        profileCard.classList.toggle('flipped', isFlipped);
       }
       wakeSpring();
     };
