@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS } from './data.js';
 import { GalaxyUniverse } from './universe.js';
 import { initConstellation } from './constellation.js';
+import { initPortfolioChatbot } from './chatbot.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -611,6 +612,30 @@ gsap.registerPlugin(ScrollTrigger);
       link.addEventListener('mouseleave', () => astroComms.classList.remove('transmitting'));
     });
   }
+
+  // Initialize lightweight Portfolio AI Assistant Chatbot
+  initPortfolioChatbot({
+    onSelectPlanet: (pid) => {
+      enterGalaxyMode(false);
+      openPlanetPanel(pid);
+    },
+    onLaunchGalaxy: () => enterGalaxyMode(true),
+    onNavigate: (sectionId) => {
+      if (document.body.classList.contains('galaxy-mode')) exitGalaxyMode();
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      universe.focusSection(sectionId);
+    },
+    onCopy: (val) => {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(
+          () => showToast(`Copied: ${val}`),
+          () => showToast(`Contact: ${val}`)
+        );
+      } else {
+        showToast(`Contact: ${val}`);
+      }
+    }
+  });
 
   // Initialize interactive Skills Constellation
   initConstellation();
