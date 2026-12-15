@@ -2847,12 +2847,12 @@ body.reduced-motion .toolkit-track {
 
 .star-node {
   position: absolute;
+  width: 24px;
+  height: 24px;
   transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 6px;
+  display: grid;
+  place-items: center;
+  padding: 0;
 }
 
 .star-core {
@@ -2873,13 +2873,18 @@ body.reduced-motion .toolkit-track {
 }
 
 .star-label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(10, 10, 13, 0.86);
+  background: rgba(10, 10, 13, 0.88);
   border: 1px solid rgba(210, 204, 196, 0.16);
   font-size: 0.76rem;
   font-weight: 500;
   white-space: nowrap;
+  pointer-events: auto;
 }
 
 .constellation-guide {
@@ -3469,8 +3474,12 @@ body.reduced-motion .toolkit-track {
   }
   .star-node {
     position: static;
+    width: auto;
+    height: auto;
     transform: none;
+    display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
     gap: 10px;
     padding: 10px 12px;
@@ -3480,6 +3489,10 @@ body.reduced-motion .toolkit-track {
     text-align: left;
   }
   .star-label {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
     padding: 0;
     background: transparent;
     border: 0;

@@ -34,9 +34,9 @@ export function initConstellation() {
       if (!target) return;
 
       const x1 = String(skill.x * 1000);
-      const y1 = String(skill.y * 460);
+      const y1 = String(skill.y * 520);
       const x2 = String(target.x * 1000);
-      const y2 = String(target.y * 460);
+      const y2 = String(target.y * 520);
 
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', x1);
