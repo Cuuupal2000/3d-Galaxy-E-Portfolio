@@ -987,12 +987,13 @@ body.galaxy-mode .portfolio-shell {
 }
 
 .core-front {
+  transform: translateZ(1px);
   z-index: 2;
   pointer-events: auto;
 }
 
 .core-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(2px);
   z-index: 1;
   pointer-events: none;
 }
@@ -1003,8 +1004,14 @@ body.galaxy-mode .portfolio-shell {
 }
 
 .profile-3d-stage.flipped .core-back {
-  z-index: 3;
+  z-index: 5;
   pointer-events: auto;
+}
+
+.profile-3d-stage.flipped .back-actions {
+  position: relative;
+  z-index: 10;
+  transform: translateZ(4px);
 }
 
 .portrait-frame {

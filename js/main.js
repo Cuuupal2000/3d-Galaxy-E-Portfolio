@@ -383,6 +383,11 @@ gsap.registerPlugin(ScrollTrigger);
       if (!springRaf) springRaf = requestAnimationFrame(tickCorePass);
     };
 
+    profileCard.querySelectorAll('.back-actions a, .back-actions button').forEach((ctrl) => {
+      ctrl.addEventListener('pointerdown', (e) => e.stopPropagation());
+      ctrl.addEventListener('pointerup', (e) => e.stopPropagation());
+    });
+
     profileCard.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a, button')) return;
       isDragging = true;
