@@ -94,7 +94,7 @@ export class GalaxyUniverse {
     this.controls.dampingFactor = 0.055;
     this.controls.enablePan = false;
     this.controls.minDistance = 8;
-    this.controls.maxDistance = 120;
+    this.controls.maxDistance = 155;
     this.controls.maxPolarAngle = Math.PI * 0.82;
     this.controls.minPolarAngle = Math.PI * 0.14;
     this.controls.target.set(-4.5, -0.5, 0);
@@ -233,7 +233,7 @@ export class GalaxyUniverse {
     const dummy = new THREE.Object3D();
 
     for (let i = 0; i < count; i++) {
-      const r = 26.2 + Math.random() * 3.1;
+      const r = 23.6 + Math.random() * 2.6;
       const a = Math.random() * Math.PI * 2;
       const y = (Math.random() - 0.5) * 1.6;
       dummy.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
@@ -645,7 +645,9 @@ export class GalaxyUniverse {
     this.mode = 'galaxy';
     this.selectedPlanetId = null;
     this.controls.enabled = true;
-    this._tweenCamera({ x: 0, y: 24, z: 46 }, { x: 0, y: 0, z: 0 }, 1.45);
+    const isPortrait = window.innerWidth < window.innerHeight;
+    const pos = isPortrait ? { x: 0, y: 62, z: 108 } : { x: 0, y: 44, z: 82 };
+    this._tweenCamera(pos, { x: 0, y: -1, z: 0 }, 1.4);
   }
 
   focusSun() {
