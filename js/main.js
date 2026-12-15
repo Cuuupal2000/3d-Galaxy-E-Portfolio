@@ -451,14 +451,28 @@ gsap.registerPlugin(ScrollTrigger);
     universe.focusHero();
   });
 
-  // Cursor-Tracking Warm-Gold Spotlight on Bento & Glass Cards
+  // Cursor-Tracking Warm-Gold Spotlight on Bento & Glass Cards (rAF-throttled)
   document.querySelectorAll('.planet-card, .glass-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (reducedMotion) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
-      card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
-    });
+    let rafPending = false;
+    let lastX = 0;
+    let lastY = 0;
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        if (reducedMotion) return;
+        const rect = card.getBoundingClientRect();
+        lastX = e.clientX - rect.left;
+        lastY = e.clientY - rect.top;
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          card.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
+          card.style.setProperty('--my', `${lastY.toFixed(1)}px`);
+          rafPending = false;
+        });
+      },
+      { passive: true }
+    );
   });
 
   // GSAP ScrollTrigger: 3D Camera Scroll Choreography + Staggered Section Reveals

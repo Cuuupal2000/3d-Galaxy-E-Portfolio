@@ -1,8 +1,8 @@
 :root {
   --bg: #050507;
   --navy: #0e1015;
-  --glass: rgba(11, 11, 14, 0.78);
-  --glass-strong: rgba(8, 8, 11, 0.92);
+  --glass: rgba(11, 11, 14, 0.88);
+  --glass-strong: rgba(8, 8, 11, 0.94);
   --border: rgba(210, 204, 196, 0.14);
   --border-crimson: rgba(181, 69, 46, 0.44);
   --cyan: #8faec9;
@@ -67,16 +67,6 @@ button:focus-visible {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 28px;
-}
-
-/* Subtle Cinema Film Grain Overlay */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Loading Screen */
@@ -375,7 +365,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-size: 0.78rem;
   color: var(--muted);
   max-width: 92vw;
@@ -419,7 +409,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
   max-width: 94vw;
 }
@@ -465,7 +455,7 @@ button:focus-visible {
   background: rgba(10, 10, 13, 0.9);
   border: 1px solid rgba(217, 164, 65, 0.24);
   border-radius: 22px;
-  backdrop-filter: blur(22px);
+  backdrop-filter: blur(8px);
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
   transform: translateX(calc(100% + 40px));
   opacity: 0;
@@ -765,7 +755,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid rgba(217, 164, 65, 0.26);
-  backdrop-filter: blur(12px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -876,7 +866,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.84rem;
   font-weight: 500;
@@ -902,7 +892,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 14px;
   background: var(--glass);
   border: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
 }
 
 .stat-card strong {
@@ -1006,13 +996,9 @@ body.galaxy-mode .portfolio-shell {
   height: 100%;
   border-radius: 28px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 20%, rgba(217, 164, 65, 0.24), rgba(181, 69, 46, 0.22) 38%, rgba(15, 23, 36, 0.88) 74%, rgba(5, 6, 8, 0.96) 100%);
+  background: radial-gradient(circle at 50% 20%, rgba(217, 164, 65, 0.24), rgba(181, 69, 46, 0.22) 38%, rgba(15, 23, 36, 0.92) 74%, rgba(5, 6, 8, 0.98) 100%);
   border: 1px solid rgba(217, 164, 65, 0.36);
-  box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.74),
-    0 0 42px rgba(126, 182, 230, 0.14),
-    inset 0 1px 0 rgba(240, 201, 117, 0.28);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
 }
 
 .pass-top-bar {
@@ -1184,7 +1170,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
   letter-spacing: 0.08em;
@@ -1230,7 +1216,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 999px;
   background: rgba(7, 11, 24, 0.86);
   border: 1px solid rgba(148, 197, 255, 0.28);
-  backdrop-filter: blur(14px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
@@ -1265,7 +1251,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--border-crimson);
-  backdrop-filter: blur(14px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.73rem;
   letter-spacing: 0.14em;
@@ -1306,7 +1292,7 @@ body.galaxy-mode .portfolio-shell {
   border-radius: 22px;
   background: rgba(11, 11, 14, 0.88);
   border: 1px solid rgba(210, 204, 196, 0.14);
-  backdrop-filter: blur(18px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(240, 201, 117, 0.08);
   overflow: hidden;
 }
@@ -1472,7 +1458,7 @@ body.reduced-motion .toolkit-track {
   background: var(--glass);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  backdrop-filter: blur(18px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
@@ -1490,7 +1476,7 @@ body.reduced-motion .toolkit-track {
   border-radius: 22px;
   background: var(--glass);
   border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -1815,7 +1801,7 @@ body.reduced-motion .toolkit-track {
   place-items: center;
   padding: 20px;
   background: rgba(3, 4, 7, 0.78);
-  backdrop-filter: blur(12px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -2347,7 +2333,6 @@ body.reduced-motion .toolkit-track {
   width: 124px;
   height: 92px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
 }
 
 .coder-svg {
@@ -2419,7 +2404,6 @@ body.reduced-motion .toolkit-track {
   width: 118px;
   height: 86px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
 }
 
 .builder-svg {
@@ -2642,7 +2626,6 @@ body.reduced-motion .toolkit-track {
   height: 86px;
   transform: translate(-50%, -42%);
   transition: top 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 10px 22px rgba(200, 85, 61, 0.45));
   z-index: 2;
 }
 
@@ -2760,7 +2743,7 @@ body.reduced-motion .toolkit-track {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
 }
 
 .const-filter {
@@ -2916,7 +2899,6 @@ body.reduced-motion .toolkit-track {
   width: 74px;
   height: 74px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
   animation: astro-float 3.6s ease-in-out infinite;
 }
 
@@ -2955,7 +2937,7 @@ body.reduced-motion .toolkit-track {
   border-radius: 16px;
   background: rgba(10, 10, 13, 0.92);
   border: 1px solid rgba(217, 164, 65, 0.3);
-  backdrop-filter: blur(14px);
+  /* Removed heavy backdrop blur for 60fps scrolling */
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -3034,7 +3016,6 @@ body.reduced-motion .toolkit-track {
   width: 112px;
   height: 74px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
 }
 
 .trophy-svg {
@@ -3183,7 +3164,6 @@ body.reduced-motion .toolkit-track {
   width: 114px;
   height: 82px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
 }
 
 .comms-svg {
@@ -3397,7 +3377,7 @@ body.reduced-motion .toolkit-track {
     border-radius: 18px;
     background: rgba(10, 10, 13, 0.96);
     border: 1px solid var(--border);
-    backdrop-filter: blur(18px);
+    /* Removed heavy backdrop blur for 60fps scrolling */
     display: none;
   }
   .nav-links.open {

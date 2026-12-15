@@ -1,9 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import gsap from 'gsap';
 import { PROJECTS } from './data.js';
 import {
@@ -58,7 +54,6 @@ export class GalaxyUniverse {
     this._projVec = new THREE.Vector3();
 
     this._initScene();
-    this._initPostProcessing();
     this._initLighting();
     this._initStarfield();
     this._initNebulae();
@@ -82,15 +77,17 @@ export class GalaxyUniverse {
     this.camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 650);
     this.camera.position.set(16, 13, 39);
 
+    const isMobile = width < 768;
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
-      antialias: true,
-      powerPreference: 'high-performance'
+      antialias: !isMobile,
+      powerPreference: 'high-performance',
+      stencil: false
     });
     this.renderer.setSize(width, height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = 1.15;
 
     this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enableDamping = true;
@@ -102,22 +99,6 @@ export class GalaxyUniverse {
     this.controls.minPolarAngle = Math.PI * 0.14;
     this.controls.target.set(-4.5, -0.5, 0);
     this.controls.enabled = false;
-  }
-
-  _initPostProcessing() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    this.composer = new EffectComposer(this.renderer);
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-
-    this.bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(w, h),
-      0.52, // subtle cinematic bloom strength
-      0.65, // bloom radius
-      0.68  // threshold so only bright sun/highlights bloom
-    );
-    this.composer.addPass(this.bloomPass);
-    this.composer.addPass(new OutputPass());
   }
 
   _initLighting() {
@@ -134,7 +115,7 @@ export class GalaxyUniverse {
 
   _initStarfield() {
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 2200 : 4200;
+    const count = isMobile ? 950 : 1900;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
@@ -214,7 +195,7 @@ export class GalaxyUniverse {
   }
 
   _initCosmicDust() {
-    const count = 520;
+    const count = window.innerWidth < 768 ? 140 : 280;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const radius = 8 + Math.random() * 48;
@@ -240,7 +221,7 @@ export class GalaxyUniverse {
   }
 
   _initAsteroidBelt() {
-    const count = window.innerWidth < 768 ? 180 : 340;
+    const count = window.innerWidth < 768 ? 90 : 180;
     const rockGeo = new THREE.DodecahedronGeometry(0.16, 0);
     const rockMat = new THREE.MeshStandardMaterial({
       color: '#7c7470',
@@ -271,7 +252,7 @@ export class GalaxyUniverse {
     this.sunGroup = new THREE.Group();
     this.scene.add(this.sunGroup);
 
-    const sunGeo = new THREE.SphereGeometry(4.15, 64, 64);
+    const sunGeo = new THREE.SphereGeometry(4.15, 42, 42);
     this.sunMaterial = new THREE.ShaderMaterial({
       vertexShader: SUN_VERTEX_SHADER,
       fragmentShader: SUN_FRAGMENT_SHADER,
@@ -359,7 +340,7 @@ export class GalaxyUniverse {
       axialGroup.rotation.z = proj.tilt;
       planetGroup.add(axialGroup);
 
-      const sphereGeo = new THREE.SphereGeometry(proj.radius, 64, 64);
+      const sphereGeo = new THREE.SphereGeometry(proj.radius, 40, 40);
       const sphereMat = new THREE.MeshStandardMaterial({
         color:
           proj.id === 'synapse'
@@ -388,7 +369,7 @@ export class GalaxyUniverse {
                 ? new THREE.Color('#6ee7b7')
                 : new THREE.Color('#d9a441');
 
-      const atmoGeo = new THREE.SphereGeometry(proj.radius * 1.12, 48, 48);
+      const atmoGeo = new THREE.SphereGeometry(proj.radius * 1.12, 32, 32);
       const atmoMat = new THREE.ShaderMaterial({
         vertexShader: ATMOSPHERE_VERTEX_SHADER,
         fragmentShader: ATMOSPHERE_FRAGMENT_SHADER,
@@ -512,7 +493,7 @@ export class GalaxyUniverse {
       await yieldFrame();
 
       if (entry.project.id === 'synapse') {
-        const tex = createEarthLikeTextures(768, 384);
+        const tex = createEarthLikeTextures(512, 256);
         entry.sphereMat.color.set('#ffffff');
         entry.sphereMat.map = tex.map;
         entry.sphereMat.bumpMap = tex.bumpMap;
@@ -524,7 +505,7 @@ export class GalaxyUniverse {
         entry.sphereMat.emissiveIntensity = 0.45;
         entry.sphereMat.needsUpdate = true;
 
-        const cloudGeo = new THREE.SphereGeometry(entry.project.radius * 1.024, 56, 56);
+        const cloudGeo = new THREE.SphereGeometry(entry.project.radius * 1.024, 36, 36);
         const cloudMat = new THREE.MeshStandardMaterial({
           map: tex.cloudsMap,
           transparent: true,
@@ -535,11 +516,11 @@ export class GalaxyUniverse {
         entry.axialGroup.add(entry.cloudsMesh);
 
         if (entry.moonMesh) {
-          entry.moonMesh.material.map = createMoonTexture(256);
+          entry.moonMesh.material.map = createMoonTexture(128);
           entry.moonMesh.material.needsUpdate = true;
         }
       } else if (entry.project.id === 'sales-inventory') {
-        const tex = createMarsLikeTextures(768, 384);
+        const tex = createMarsLikeTextures(512, 256);
         entry.sphereMat.color.set('#ffffff');
         entry.sphereMat.map = tex.map;
         entry.sphereMat.bumpMap = tex.bumpMap;
@@ -547,7 +528,7 @@ export class GalaxyUniverse {
         entry.sphereMat.roughness = 0.9;
         entry.sphereMat.needsUpdate = true;
       } else if (entry.project.id === 'my-flower-shop') {
-        const tex = createSaturnLikeTextures(768, 384);
+        const tex = createSaturnLikeTextures(512, 256);
         entry.sphereMat.color.set('#ffffff');
         entry.sphereMat.map = tex.map;
         entry.sphereMat.roughness = 0.72;
@@ -557,7 +538,7 @@ export class GalaxyUniverse {
           entry.ringMesh.material.needsUpdate = true;
         }
       } else if (entry.project.id === 'jarvis-assistant') {
-        const tex = createJarvisPlanetTextures(768, 384);
+        const tex = createJarvisPlanetTextures(512, 256);
         entry.sphereMat.color.set('#ffffff');
         entry.sphereMat.map = tex.map;
         entry.sphereMat.emissive = new THREE.Color('#f0c975');
@@ -566,7 +547,7 @@ export class GalaxyUniverse {
         entry.sphereMat.roughness = 0.45;
         entry.sphereMat.needsUpdate = true;
       } else if (entry.project.id === 'pulsewatch') {
-        const tex = createPulseWatchTextures(768, 384);
+        const tex = createPulseWatchTextures(512, 256);
         entry.sphereMat.color.set('#ffffff');
         entry.sphereMat.map = tex.map;
         entry.sphereMat.emissive = new THREE.Color('#6ee7b7');
@@ -590,8 +571,7 @@ export class GalaxyUniverse {
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
-      this.composer.setSize(w, h);
-      const pr = Math.min(window.devicePixelRatio || 1, 2);
+      const pr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1 : 1.5);
       this.renderer.setPixelRatio(pr);
       if (this.starMaterial) this.starMaterial.uniforms.uPixelRatio.value = pr;
     };
@@ -897,7 +877,7 @@ export class GalaxyUniverse {
     this.controls.update();
     this._updateHover();
     this._updateLabels();
-    this.composer.render();
+    this.renderer.render(this.scene, this.camera);
   }
 
   dispose() {
@@ -908,7 +888,6 @@ export class GalaxyUniverse {
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     this.canvas.removeEventListener('pointerup', this._onPointerUp);
     this.controls.dispose();
-    this.composer.dispose();
     this.renderer.dispose();
   }
 }
