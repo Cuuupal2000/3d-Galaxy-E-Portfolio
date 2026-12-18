@@ -356,7 +356,16 @@ export class GalaxyUniverse {
       const mesh = new THREE.Mesh(sphereGeo, sphereMat);
       mesh.userData = { type: 'planet', id: proj.id, project: proj };
       axialGroup.add(mesh);
-      this.interactables.push(mesh);
+
+      // Generous invisible hit-sphere so planets are always easy to click/tap from wide orbits
+      const hitRadius = proj.hasRings ? proj.radius * 2.55 : proj.radius * 2.35;
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(hitRadius, 16, 16),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+      );
+      hitMesh.userData = { type: 'planet', id: proj.id, project: proj };
+      planetGroup.add(hitMesh);
+      this.interactables.push(hitMesh);
 
       const atmoColor =
         proj.id === 'synapse'
@@ -576,16 +585,20 @@ export class GalaxyUniverse {
       if (this.starMaterial) this.starMaterial.uniforms.uPixelRatio.value = pr;
     };
 
-    this._onPointerMove = (e) => {
+    this._updatePointerFromEvent = (e) => {
       const rect = this.canvas.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
 
+    this._onPointerMove = (e) => {
+      this._updatePointerFromEvent(e);
       this.mouseParallax.x = (e.clientX / window.innerWidth - 0.5) * 2;
       this.mouseParallax.y = (e.clientY / window.innerHeight - 0.5) * 2;
     };
 
     this._onPointerDown = (e) => {
+      this._updatePointerFromEvent(e);
       this.pointerDownPos = { x: e.clientX, y: e.clientY };
     };
 
@@ -593,17 +606,40 @@ export class GalaxyUniverse {
       if (this.mode !== 'galaxy' && this.mode !== 'planet' && this.mode !== 'sun') return;
       const dx = e.clientX - this.pointerDownPos.x;
       const dy = e.clientY - this.pointerDownPos.y;
-      if (Math.hypot(dx, dy) > 6) return;
+      if (Math.hypot(dx, dy) > 16) return;
 
+      this._updatePointerFromEvent(e);
       this.raycaster.setFromCamera(this.pointer, this.camera);
       const hits = this.raycaster.intersectObjects(this.interactables, false);
       if (hits.length > 0) {
         const data = hits[0].object.userData;
         if (data.type === 'planet') {
           this.onPlanetSelect(data.id);
+          return;
         } else if (data.type === 'sun') {
           this.onSunSelect();
+          return;
         }
+      }
+
+      // Screen-space proximity fallback so orbiting planets are always clickable/tappable
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      let closestId = null;
+      let closestDist = 48;
+      this.planetEntries.forEach((entry) => {
+        this._projVec.copy(entry.planetGroup.position).project(this.camera);
+        if (this._projVec.z > 1) return;
+        const sx = (this._projVec.x * 0.5 + 0.5) * w;
+        const sy = (-this._projVec.y * 0.5 + 0.5) * h;
+        const d = Math.hypot(e.clientX - sx, e.clientY - sy);
+        if (d < closestDist) {
+          closestDist = d;
+          closestId = entry.project.id;
+        }
+      });
+      if (closestId) {
+        this.onPlanetSelect(closestId);
       }
     };
 
