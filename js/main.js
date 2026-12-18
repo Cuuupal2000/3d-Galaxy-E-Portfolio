@@ -637,7 +637,12 @@ gsap.registerPlugin(ScrollTrigger);
     },
     onLaunchGalaxy: () => enterGalaxyMode(true),
     onNavigate: (sectionId) => {
-      if (document.body.classList.contains('galaxy-mode')) exitGalaxyMode();
+      navLockUntil = Date.now() + 950;
+      if (document.body.classList.contains('galaxy-mode')) {
+        exitGalaxyMode(sectionId);
+      } else {
+        setNavActive(sectionId);
+      }
       document.getElementById(sectionId)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       universe.focusSection(sectionId);
     },
@@ -651,6 +656,33 @@ gsap.registerPlugin(ScrollTrigger);
         showToast(`Contact: ${val}`);
       }
     }
+  });
+
+  // 10-Second Recruiter OJT Snapshot Modal
+  const ojtModal = document.getElementById('ojt-modal');
+  const ojtModalClose = document.getElementById('ojt-modal-close');
+
+  function openOjtModal() {
+    if (!ojtModal) return;
+    ojtModal.classList.add('open');
+    ojtModal.setAttribute('aria-hidden', 'false');
+    ojtModalClose?.focus();
+  }
+
+  function closeOjtModal() {
+    if (!ojtModal) return;
+    ojtModal.classList.remove('open');
+    ojtModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('open-ojt-brief-hero')?.addEventListener('click', openOjtModal);
+  document.getElementById('open-ojt-brief-contact')?.addEventListener('click', openOjtModal);
+  ojtModalClose?.addEventListener('click', closeOjtModal);
+  ojtModal?.addEventListener('click', (e) => {
+    if (e.target === ojtModal) closeOjtModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ojtModal?.classList.contains('open')) closeOjtModal();
   });
 
   // Interactive, Non-Intrusive "RECRUIT ME!" Rocket Ship Flyby Scheduler
@@ -727,9 +759,7 @@ gsap.registerPlugin(ScrollTrigger);
         duration: 0.45,
         ease: 'power2.in'
       });
-      document.getElementById('contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-      universe.focusSection('contact');
-      showToast('Signal locked — ready for OJT!');
+      openOjtModal();
       clearTimeout(flightTimer);
       flightTimer = setTimeout(launchRandomFlyby, 25000);
     });

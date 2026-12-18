@@ -4036,6 +4036,256 @@ body.galaxy-mode .chat-launcher {
   }
 }
 
+/* =========================================================
+   OJT FAST-TRACK: SNAPSHOT MODAL, MISSION BRIEF & DEMO PILLS
+   ========================================================= */
+.btn-ghost-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f0c975;
+  background: rgba(217, 164, 65, 0.1);
+  border: 1px solid rgba(217, 164, 65, 0.34);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost-gold:hover {
+  transform: translateY(-2px);
+  background: rgba(217, 164, 65, 0.18);
+  border-color: rgba(240, 201, 117, 0.6);
+}
+
+.btn-compact {
+  padding: 10px 18px !important;
+  font-size: 0.82rem !important;
+}
+
+.stat-card.stat-ojt {
+  border-color: rgba(110, 231, 183, 0.34);
+  background: rgba(14, 24, 20, 0.72);
+}
+
+.stat-card.stat-ojt strong {
+  color: #6ee7b7;
+}
+
+.card-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.card-footer-row .card-cta {
+  margin-top: 0;
+}
+
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: #f0c975;
+  background: rgba(217, 164, 65, 0.12);
+  border: 1px solid rgba(217, 164, 65, 0.3);
+}
+
+.demo-pill.demo-screens {
+  color: #c8b69e;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.ojt-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 16px;
+}
+
+.ojt-brief-item {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(16, 17, 22, 0.82);
+  border: 1px solid rgba(217, 164, 65, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ojt-brief-item span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.ojt-brief-item strong {
+  font-size: 0.86rem;
+  color: #f4f1ea;
+  line-height: 1.3;
+}
+
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ojt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 4, 7, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ojt-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ojt-modal-card {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(11, 12, 16, 0.97);
+  border: 1px solid rgba(217, 164, 65, 0.34);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.ojt-modal-backdrop.open .ojt-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.ojt-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ojt-modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  margin: 2px 0;
+}
+
+.ojt-modal-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.ojt-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ojt-snapshot-grid > div {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(20, 21, 27, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ojt-snapshot-grid span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.ojt-snapshot-grid strong {
+  font-size: 0.86rem;
+  color: #f4f1ea;
+}
+
+.ojt-snapshot-block {
+  margin-bottom: 16px;
+}
+
+.ojt-snap-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #d9a441;
+  margin-bottom: 8px;
+}
+
+.ojt-snap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #d7d2c8;
+}
+
+.ojt-snap-list strong {
+  color: #f4f1ea;
+}
+
+.ojt-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 680px) {
+  .ojt-brief-grid,
+  .ojt-snapshot-grid {
+    grid-template-columns: 1fr;
+  }
+  .ojt-modal-card {
+    padding: 18px;
+  }
+  .contact-cta-row,
+  .ojt-modal-actions {
+    flex-direction: column;
+  }
+  .contact-cta-row > *,
+  .ojt-modal-actions > * {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 /* GPU-Composited Smoothness Hints & Reduced-Motion Guard */
 .astro-avatar,
 .builder-body,
