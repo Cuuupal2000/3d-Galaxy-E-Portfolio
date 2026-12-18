@@ -215,7 +215,61 @@ export function initPortfolioChatbot(callbacks = {}) {
   if (!launcher || !drawer || !messagesEl) return null;
 
   let isOpen = false;
-  let typingTimer = null;
+  let isBusy = false;
+  let previousInteractionId = null;
+
+  function suggestActions(userText, replyText) {
+    const combined = `${userText} ${replyText}`.toLowerCase();
+    const actions = [];
+    if (combined.includes('synapse') || combined.includes('capstone')) {
+      actions.push({ label: 'Inspect SYNAPSE →', planet: 'synapse' });
+    }
+    if (combined.includes('jarvis') || combined.includes('j.a.r.v.i.s')) {
+      actions.push({ label: 'Inspect J.A.R.V.I.S. →', planet: 'jarvis-assistant' });
+    }
+    if (combined.includes('pulsewatch') || combined.includes('uptime')) {
+      actions.push({ label: 'Inspect PulseWatch →', planet: 'pulsewatch' });
+    }
+    if (combined.includes('flower') || combined.includes('blossom')) {
+      actions.push({ label: 'Inspect My Flower Shop →', planet: 'my-flower-shop' });
+    }
+    if (combined.includes('northwind') || combined.includes('inventory')) {
+      actions.push({ label: 'Inspect Sales & Inventory →', planet: 'sales-inventory' });
+    }
+    if (combined.includes('resume') || combined.includes('cv') || combined.includes('pdf')) {
+      actions.push({ label: 'Open Resume PDF ↗', href: 'resume/resume.pdf' });
+    }
+    if (combined.includes('ojt') || combined.includes('email') || combined.includes('contact') || combined.includes('hire') || combined.includes('600')) {
+      actions.push({ label: 'Copy Email', copy: 'jhemuellloyddulla012@gmail.com' });
+      actions.push({ label: 'Go to Contact', nav: 'contact' });
+    }
+    return actions.slice(0, 3);
+  }
+
+  async function askGeminiApi(text) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          previousInteractionId
+        }),
+        signal: controller.signal
+      });
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      if (!data?.text) return null;
+      if (data.interactionId) previousInteractionId = data.interactionId;
+      return data.text;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   function setOpen(next) {
     isOpen = next;
@@ -278,9 +332,10 @@ export function initPortfolioChatbot(callbacks = {}) {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function handleQuery(rawText) {
+  async function handleQuery(rawText) {
     const text = rawText.trim();
-    if (!text) return;
+    if (!text || isBusy) return;
+    isBusy = true;
     appendMessage('user', text);
 
     const typingEl = document.createElement('div');
@@ -289,12 +344,16 @@ export function initPortfolioChatbot(callbacks = {}) {
     messagesEl.appendChild(typingEl);
     messagesEl.scrollTop = messagesEl.scrollHeight;
 
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(() => {
-      typingEl.remove();
+    const aiReply = await askGeminiApi(text);
+    typingEl.remove();
+
+    if (aiReply) {
+      appendMessage('bot', aiReply, suggestActions(text, aiReply));
+    } else {
       const res = matchIntent(text);
       if (res) appendMessage('bot', res.text, res.actions || []);
-    }, 260);
+    }
+    isBusy = false;
   }
 
   launcher.addEventListener('click', () => setOpen(!isOpen));
