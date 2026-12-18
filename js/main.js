@@ -643,47 +643,47 @@ gsap.registerPlugin(ScrollTrigger);
     let flightTimer = null;
 
     const launchRandomFlyby = () => {
-      if (reducedMotion || document.body.classList.contains('galaxy-mode') || document.hidden) {
-        flightTimer = setTimeout(launchRandomFlyby, 6000);
+      if (document.body.classList.contains('galaxy-mode') || document.hidden) {
+        flightTimer = setTimeout(launchRandomFlyby, 4000);
         return;
       }
 
-      const startY = Math.round(16 + Math.random() * 62); // 16vh .. 78vh
-      const deltaY = Math.round((Math.random() - 0.5) * 34); // climb or dive
-      const endY = Math.max(10, Math.min(82, startY + deltaY));
-      const tilt = Math.max(-16, Math.min(14, (endY - startY) * 0.45));
-      const duration = 8.5 + Math.random() * 3.5;
+      const startY = Math.round(16 + Math.random() * 58); // 16vh .. 74vh
+      const deltaY = Math.round((Math.random() - 0.5) * 30); // climb or dive
+      const endY = Math.max(12, Math.min(80, startY + deltaY));
+      const tilt = Math.max(-14, Math.min(12, (endY - startY) * 0.42));
+      const duration = 9 + Math.random() * 3;
 
       gsap.killTweensOf(roamingRocket);
       gsap.set(roamingRocket, {
-        x: -200,
+        x: -230,
         y: (startY / 100) * window.innerHeight,
         rotation: tilt,
         opacity: 0,
-        scale: window.innerWidth < 680 ? 0.85 : 0.96
+        scale: window.innerWidth < 680 ? 0.88 : 1
       });
 
       gsap.to(roamingRocket, {
-        opacity: 0.96,
-        duration: 0.6,
+        opacity: 1,
+        duration: 0.45,
         ease: 'power1.out'
       });
 
       gsap.to(roamingRocket, {
-        x: window.innerWidth + 220,
+        x: window.innerWidth + 240,
         y: (endY / 100) * window.innerHeight,
-        rotation: tilt * 0.6,
+        rotation: tilt * 0.55,
         duration,
         ease: 'none',
         onComplete: () => {
           gsap.set(roamingRocket, { opacity: 0 });
-          const nextDelay = 7000 + Math.random() * 9000;
+          const nextDelay = 5000 + Math.random() * 6000;
           flightTimer = setTimeout(launchRandomFlyby, nextDelay);
         }
       });
     };
 
-    flightTimer = setTimeout(launchRandomFlyby, 3200);
+    flightTimer = setTimeout(launchRandomFlyby, 1200);
 
     roamingRocket.addEventListener('click', () => {
       document.getElementById('contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });

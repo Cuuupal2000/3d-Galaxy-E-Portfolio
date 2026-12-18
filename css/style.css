@@ -186,14 +186,14 @@ button:focus-visible {
   position: absolute;
   top: 0;
   left: 0;
-  width: 156px;
-  height: 82px;
+  width: 215px;
+  height: 106px;
   padding: 0;
   pointer-events: auto;
   cursor: pointer;
   will-change: transform, opacity;
   opacity: 0;
-  transform: translate3d(-220px, 60vh, 0);
+  transform: translate3d(-240px, 55vh, 0);
 }
 
 .roam-svg {
@@ -222,7 +222,6 @@ button:focus-visible {
   to { transform: rotate(4deg) skewX(3deg); }
 }
 
-body.reduced-motion .roaming-astro,
 body.galaxy-mode .roaming-astro {
   display: none;
 }
@@ -3837,8 +3836,8 @@ body.galaxy-mode .chat-launcher {
     justify-content: center;
   }
   .roaming-astro {
-    width: 118px;
-    height: 62px;
+    width: 164px;
+    height: 82px;
   }
   .hero-stats {
     display: grid;
