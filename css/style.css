@@ -262,7 +262,11 @@ body.galaxy-mode .roaming-astro {
   height: 100%;
   z-index: 0;
   display: block;
-  cursor: default;
+  cursor: default !important;
+}
+
+#universe-canvas.planet-hover {
+  cursor: pointer !important;
 }
 
 .planet-labels {
@@ -1071,14 +1075,14 @@ body.galaxy-mode .portfolio-shell {
 .profile-3d-stage {
   position: relative;
   width: min(345px, 74vw);
-  cursor: grab;
+  cursor: pointer;
   user-select: none;
   touch-action: none;
   transform-style: preserve-3d;
 }
 
 .profile-3d-stage.dragging {
-  cursor: grabbing;
+  cursor: pointer;
 }
 
 .profile-3d-inner {
