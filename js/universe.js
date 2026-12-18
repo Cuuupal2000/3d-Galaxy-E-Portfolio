@@ -683,6 +683,7 @@ export class GalaxyUniverse {
     this.mode = 'galaxy';
     this.selectedPlanetId = null;
     this.controls.enabled = true;
+    this.canvas.style.cursor = 'default';
     const isPortrait = window.innerWidth < window.innerHeight;
     const pos = isPortrait ? { x: 0, y: 82, z: 74 } : { x: 0, y: 44, z: 82 };
     this._tweenCamera(pos, { x: 0, y: -1, z: 0 }, 1.4);
