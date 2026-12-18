@@ -29,6 +29,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   background: var(--bg);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -37,6 +39,8 @@ body {
   font-family: Inter, system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   overflow-x: clip;
+  max-width: 100%;
+  touch-action: pan-y;
   min-height: 100vh;
 }
 
@@ -154,13 +158,20 @@ button:focus-visible {
 }
 
 /* Randomly Appearing "RECRUIT ME!" Rocket Ship with Waving Astronaut */
-.roaming-astro {
+.roaming-layer {
   position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.roaming-astro {
+  position: absolute;
   top: 0;
   left: 0;
   width: 156px;
   height: 82px;
-  z-index: 25;
   padding: 0;
   pointer-events: auto;
   cursor: pointer;
@@ -755,6 +766,8 @@ body.galaxy-mode .roaming-astro {
 .portfolio-shell {
   position: relative;
   z-index: 10;
+  overflow-x: clip;
+  max-width: 100%;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
@@ -3751,6 +3764,9 @@ body.galaxy-mode .chat-launcher {
   .hero {
     padding: 82px 0 28px;
     gap: 24px;
+  }
+  .hero-copy::before {
+    inset: -16px -8px;
   }
   .hero-eyebrow {
     font-size: 0.66rem;
