@@ -74,8 +74,9 @@ export class GalaxyUniverse {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
+    const isPortrait = width < height;
     this.camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 650);
-    this.camera.position.set(16, 13, 39);
+    this.camera.position.set(0, isPortrait ? 28 : 20, isPortrait ? 60 : 46);
 
     const isMobile = width < 768;
     this.renderer = new THREE.WebGLRenderer({
@@ -99,8 +100,9 @@ export class GalaxyUniverse {
     this.controls.maxDistance = 155;
     this.controls.maxPolarAngle = Math.PI * 0.82;
     this.controls.minPolarAngle = Math.PI * 0.14;
-    this.controls.target.set(-4.5, -0.5, 0);
+    this.controls.target.set(0, 0, 0);
     this.controls.enabled = false;
+    this.camera.lookAt(0, 0, 0);
   }
 
   _initLighting() {
@@ -676,7 +678,9 @@ export class GalaxyUniverse {
     this.mode = 'hero';
     this.selectedPlanetId = null;
     this.controls.enabled = false;
-    this._tweenCamera({ x: 16, y: 13, z: 39 }, { x: -4.5, y: -0.5, z: 0 }, 1.4);
+    const isPortrait = window.innerWidth < window.innerHeight;
+    const pos = isPortrait ? { x: 0, y: 28, z: 60 } : { x: 0, y: 20, z: 46 };
+    this._tweenCamera(pos, { x: 0, y: 0, z: 0 }, 1.4);
   }
 
   focusGalaxy() {
@@ -686,7 +690,7 @@ export class GalaxyUniverse {
     this.canvas.classList.remove('planet-hover');
     const isPortrait = window.innerWidth < window.innerHeight;
     const pos = isPortrait ? { x: 0, y: 82, z: 74 } : { x: 0, y: 44, z: 82 };
-    this._tweenCamera(pos, { x: 0, y: -1, z: 0 }, 1.4);
+    this._tweenCamera(pos, { x: 0, y: 0, z: 0 }, 1.4);
   }
 
   focusSun() {
