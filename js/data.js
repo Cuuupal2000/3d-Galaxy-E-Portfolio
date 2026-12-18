@@ -425,8 +425,8 @@ export const SKILLS_CONSTELLATION = [
     id: 'git',
     name: 'Git',
     group: 'Web & APIs',
-    x: 0.62,
-    y: 0.67,
+    x: 0.61,
+    y: 0.6,
     size: 1.1,
     tip: 'Version control and team collaboration with DEV CORE via Git/GitHub.',
     links: ['javascript', 'networking']
@@ -457,8 +457,8 @@ export const SKILLS_CONSTELLATION = [
     id: 'hardware',
     name: 'PC hardware repair',
     group: 'Systems & IT',
-    x: 0.76,
-    y: 0.66,
+    x: 0.78,
+    y: 0.63,
     size: 1.05,
     tip: 'Component diagnostics, assembly, maintenance, and hardware servicing.',
     links: ['networking', 'windows']

@@ -3357,7 +3357,7 @@ body.reduced-motion .toolkit-track {
 
 /* Footer & Toast */
 .footer {
-  padding: 26px 0 38px;
+  padding: 26px 0 76px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.76rem;
   color: var(--muted);
