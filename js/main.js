@@ -637,58 +637,85 @@ gsap.registerPlugin(ScrollTrigger);
     }
   });
 
-  // Randomly Appearing "RECRUIT ME!" Rocket Ship Flight Scheduler
+  // Interactive, Non-Intrusive "RECRUIT ME!" Rocket Ship Flyby Scheduler
   const roamingRocket = document.getElementById('roaming-astro');
   if (roamingRocket) {
     let flightTimer = null;
+    let activeFlightTween = null;
 
     const launchRandomFlyby = () => {
-      if (document.body.classList.contains('galaxy-mode') || document.hidden) {
-        flightTimer = setTimeout(launchRandomFlyby, 4000);
+      const chatOpen = document.getElementById('chat-drawer')?.classList.contains('open');
+      if (document.body.classList.contains('galaxy-mode') || chatOpen || document.hidden) {
+        flightTimer = setTimeout(launchRandomFlyby, 8000);
         return;
       }
 
-      const startY = Math.round(16 + Math.random() * 58); // 16vh .. 74vh
-      const deltaY = Math.round((Math.random() - 0.5) * 30); // climb or dive
-      const endY = Math.max(12, Math.min(80, startY + deltaY));
-      const tilt = Math.max(-14, Math.min(12, (endY - startY) * 0.42));
-      const duration = 9 + Math.random() * 3;
+      // Stick to calm upper or lower peripheral lanes so it never blocks reading center text
+      const upperLane = Math.random() < 0.55;
+      const startY = upperLane ? Math.round(13 + Math.random() * 11) : Math.round(70 + Math.random() * 10);
+      const endY = upperLane ? Math.round(11 + Math.random() * 12) : Math.round(66 + Math.random() * 12);
+      const tilt = Math.max(-10, Math.min(10, (endY - startY) * 0.4));
+      const duration = 11.5 + Math.random() * 3;
 
       gsap.killTweensOf(roamingRocket);
       gsap.set(roamingRocket, {
-        x: -230,
+        x: -220,
         y: (startY / 100) * window.innerHeight,
         rotation: tilt,
         opacity: 0,
-        scale: window.innerWidth < 680 ? 0.88 : 1
+        scale: window.innerWidth < 680 ? 0.84 : 0.94
       });
 
       gsap.to(roamingRocket, {
-        opacity: 1,
-        duration: 0.45,
+        opacity: 0.95,
+        duration: 0.6,
         ease: 'power1.out'
       });
 
-      gsap.to(roamingRocket, {
+      activeFlightTween = gsap.to(roamingRocket, {
         x: window.innerWidth + 240,
         y: (endY / 100) * window.innerHeight,
-        rotation: tilt * 0.55,
+        rotation: tilt * 0.5,
         duration,
         ease: 'none',
         onComplete: () => {
+          activeFlightTween = null;
           gsap.set(roamingRocket, { opacity: 0 });
-          const nextDelay = 5000 + Math.random() * 6000;
+          // Calm 20–30s quiet interval between flybys so it feels charming, never annoying
+          const nextDelay = 20000 + Math.random() * 10000;
           flightTimer = setTimeout(launchRandomFlyby, nextDelay);
         }
       });
     };
 
-    flightTimer = setTimeout(launchRandomFlyby, 1200);
+    // First appearance 2.2s after load
+    flightTimer = setTimeout(launchRandomFlyby, 2200);
+
+    // Pause cleanly on hover so visitors can easily read & click it
+    roamingRocket.addEventListener('pointerenter', () => {
+      activeFlightTween?.pause();
+      gsap.to(roamingRocket, { scale: window.innerWidth < 680 ? 0.92 : 1.06, duration: 0.2 });
+    });
+
+    roamingRocket.addEventListener('pointerleave', () => {
+      gsap.to(roamingRocket, { scale: window.innerWidth < 680 ? 0.84 : 0.94, duration: 0.2 });
+      activeFlightTween?.resume();
+    });
 
     roamingRocket.addEventListener('click', () => {
+      activeFlightTween?.kill();
+      activeFlightTween = null;
+      gsap.to(roamingRocket, {
+        x: '+=180',
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power2.in'
+      });
       document.getElementById('contact')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       universe.focusSection('contact');
       showToast('Signal locked — ready for OJT!');
+      clearTimeout(flightTimer);
+      flightTimer = setTimeout(launchRandomFlyby, 25000);
     });
   }
 

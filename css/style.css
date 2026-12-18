@@ -186,14 +186,42 @@ button:focus-visible {
   position: absolute;
   top: 0;
   left: 0;
-  width: 215px;
-  height: 106px;
+  width: 196px;
+  height: 96px;
   padding: 0;
   pointer-events: auto;
   cursor: pointer;
   will-change: transform, opacity;
   opacity: 0;
-  transform: translate3d(-240px, 55vh, 0);
+  transform: translate3d(-240px, 20vh, 0);
+  transition: filter 0.2s ease;
+}
+
+.roaming-astro:hover {
+  filter: brightness(1.12);
+}
+
+.roaming-astro::after {
+  content: 'Click to contact';
+  position: absolute;
+  left: 52%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 10, 13, 0.92);
+  border: 1px solid rgba(217, 164, 65, 0.4);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.roaming-astro:hover::after {
+  opacity: 1;
 }
 
 .roam-svg {
