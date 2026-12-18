@@ -75,11 +75,14 @@ gsap.registerPlugin(ScrollTrigger);
       openPlanetPanel(projectId);
     },
     onSunSelect: () => {
-      exitGalaxyMode();
+      navLockUntil = Date.now() + 950;
+      exitGalaxyMode('about');
       document.getElementById('about')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       universe.focusSection('about');
     }
   });
+
+  let navLockUntil = 0;
 
   function setDockActive(target) {
     document.querySelectorAll('.dock-btn').forEach((btn) => {
@@ -91,6 +94,18 @@ gsap.registerPlugin(ScrollTrigger);
     document.querySelectorAll('.nav-links a').forEach((a) => {
       a.classList.toggle('active', a.dataset.nav === navName);
     });
+  }
+
+  function getVisibleNavTarget() {
+    const mid = window.innerHeight * 0.4;
+    const ids = ['home', 'about', 'skills', 'certs', 'contact'];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return id;
+    }
+    return 'home';
   }
 
   function enterGalaxyMode(focusOverview = true) {
@@ -105,12 +120,12 @@ gsap.registerPlugin(ScrollTrigger);
     }
   }
 
-  function exitGalaxyMode() {
+  function exitGalaxyMode(targetNav = null) {
     closePlanetPanel(false);
     document.body.classList.remove('galaxy-mode');
     galaxyHud?.classList.remove('active');
     galaxyHud?.setAttribute('aria-hidden', 'true');
-    setNavActive('home');
+    setNavActive(targetNav || getVisibleNavTarget());
     universe.focusHero();
   }
 
@@ -226,7 +241,7 @@ gsap.registerPlugin(ScrollTrigger);
   // Hero & Galaxy launch buttons
   document.getElementById('explore-btn')?.addEventListener('click', () => enterGalaxyMode(true));
   document.getElementById('launch-galaxy-btn')?.addEventListener('click', () => enterGalaxyMode(true));
-  document.getElementById('exit-galaxy')?.addEventListener('click', exitGalaxyMode);
+  document.getElementById('exit-galaxy')?.addEventListener('click', () => exitGalaxyMode());
 
   // Planet dock buttons
   document.querySelectorAll('.dock-btn').forEach((btn) => {
@@ -235,7 +250,8 @@ gsap.registerPlugin(ScrollTrigger);
       if (target === 'overview') {
         closePlanetPanel(true);
       } else if (target === 'sun') {
-        exitGalaxyMode();
+        navLockUntil = Date.now() + 950;
+        exitGalaxyMode('about');
         document.getElementById('about')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
         universe.focusSection('about');
       } else {
@@ -273,8 +289,11 @@ gsap.registerPlugin(ScrollTrigger);
         return;
       }
 
+      navLockUntil = Date.now() + 950;
       if (document.body.classList.contains('galaxy-mode')) {
-        exitGalaxyMode();
+        exitGalaxyMode(target);
+      } else {
+        setNavActive(target);
       }
       if (target === 'home') {
         universe.focusHero();
@@ -307,6 +326,7 @@ gsap.registerPlugin(ScrollTrigger);
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       if (document.body.classList.contains('galaxy-mode')) return;
+      if (Date.now() < navLockUntil) return;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
