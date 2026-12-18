@@ -24,6 +24,15 @@ export default defineConfig({
   plugins: [copyStaticAssetsPlugin()],
   build: {
     outDir: 'dist',
-    assetsInlineLimit: 0
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-three': ['three'],
+          'vendor-gsap': ['gsap']
+        }
+      }
+    }
   }
 });

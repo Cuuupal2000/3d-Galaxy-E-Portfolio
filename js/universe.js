@@ -785,7 +785,7 @@ export class GalaxyUniverse {
   }
 
   _updateHover() {
-    if (this.mode !== 'galaxy' && this.mode !== 'planet' && this.mode !== 'sun') {
+    if (this.mode !== 'galaxy' && this.mode !== 'sun') {
       if (this.hoveredObject) {
         this.hoveredObject = null;
         this.canvas.style.cursor = 'default';
@@ -793,6 +793,10 @@ export class GalaxyUniverse {
       }
       return;
     }
+
+    // Throttle raycast hover checks to every 3rd frame for smoother 60fps
+    this._hoverFrame = (this._hoverFrame || 0) + 1;
+    if (this._hoverFrame % 3 !== 0) return;
 
     this.raycaster.setFromCamera(this.pointer, this.camera);
     const hits = this.raycaster.intersectObjects(this.interactables, false);
