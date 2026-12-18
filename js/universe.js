@@ -307,7 +307,7 @@ export class GalaxyUniverse {
     this.sunGroup.add(this.lensStreak);
 
     if (this.labelContainer) {
-      this._createLabelElement('sun', 'CORE // ABOUT ME', '#d9a441', () => this.onSunSelect());
+      this._createLabelElement('sun', 'CORE // ABOUT ME', 'SUN', '#d9a441', () => this.onSunSelect());
     }
   }
 
@@ -471,19 +471,19 @@ export class GalaxyUniverse {
       this.planetEntries.push(entry);
 
       if (this.labelContainer) {
-        this._createLabelElement(proj.id, `${proj.num} // ${proj.planetName}`, proj.accentColor, () =>
+        this._createLabelElement(proj.id, `${proj.num} // ${proj.planetName}`, proj.num, proj.accentColor, () =>
           this.onPlanetSelect(proj.id)
         );
       }
     });
   }
 
-  _createLabelElement(id, text, color, onClick) {
+  _createLabelElement(id, text, shortText, color, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'planet-hud-label';
     btn.style.setProperty('--label-accent', color);
-    btn.innerHTML = `<span class="dot"></span><span class="txt">${text}</span>`;
+    btn.innerHTML = `<span class="dot"></span><span class="txt-full">${text}</span><span class="txt-short">${shortText}</span>`;
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       onClick();
@@ -682,7 +682,7 @@ export class GalaxyUniverse {
     this.selectedPlanetId = null;
     this.controls.enabled = true;
     const isPortrait = window.innerWidth < window.innerHeight;
-    const pos = isPortrait ? { x: 0, y: 62, z: 108 } : { x: 0, y: 44, z: 82 };
+    const pos = isPortrait ? { x: 0, y: 82, z: 74 } : { x: 0, y: 44, z: 82 };
     this._tweenCamera(pos, { x: 0, y: -1, z: 0 }, 1.4);
   }
 
@@ -830,7 +830,8 @@ export class GalaxyUniverse {
 
       const rawX = (projVec.x * 0.5 + 0.5) * w;
       const rawY = (-projVec.y * 0.5 + 0.5) * h;
-      const x = Math.max(96, Math.min(w - 96, rawX));
+      const padX = w < 680 ? 28 : 96;
+      const x = Math.max(padX, Math.min(w - padX, rawX));
       const y = Math.max(88, Math.min(h - 95, rawY));
       el.style.opacity = '1';
       el.style.pointerEvents = 'auto';

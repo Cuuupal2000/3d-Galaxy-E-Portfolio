@@ -279,6 +279,10 @@ body.galaxy-mode .roaming-astro {
   box-shadow: 0 0 10px var(--label-accent, var(--cyan));
 }
 
+.planet-hud-label .txt-short {
+  display: none;
+}
+
 .planet-hud-label:hover {
   border-color: var(--label-accent, var(--cyan));
 }
@@ -3854,6 +3858,18 @@ body.galaxy-mode .chat-launcher {
   .portrait-orbit-ring.ring-inner {
     width: min(290px, 76vw);
     height: min(290px, 76vw);
+  }
+  .planet-hud-label {
+    padding: 4px 8px;
+    gap: 5px;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+  .planet-hud-label .txt-full {
+    display: none;
+  }
+  .planet-hud-label .txt-short {
+    display: inline;
   }
   .planet-dock {
     flex-wrap: nowrap;
