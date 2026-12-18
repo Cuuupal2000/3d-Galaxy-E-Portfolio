@@ -92,7 +92,9 @@ export class GalaxyUniverse {
     this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.055;
+    this.controls.enableRotate = false;
     this.controls.enablePan = false;
+    this.controls.enableZoom = true;
     this.controls.minDistance = 8;
     this.controls.maxDistance = 155;
     this.controls.maxPolarAngle = Math.PI * 0.82;
@@ -804,7 +806,7 @@ export class GalaxyUniverse {
 
     if (nextHover !== this.hoveredObject) {
       this.hoveredObject = nextHover;
-      this.canvas.style.cursor = nextHover ? 'pointer' : 'grab';
+      this.canvas.style.cursor = nextHover ? 'pointer' : 'default';
       this.onHoverChange(nextHover ? nextHover.userData : null);
     }
   }
