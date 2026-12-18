@@ -17,7 +17,7 @@ const KNOWLEDGE = [
     id: 'who',
     keywords: ['who are you', 'who made you', 'who is jhemuel', 'about jhemuel', 'introduce', 'yourself', 'about him', 'creator', 'bio'],
     reply: () => ({
-      text: "Jhemuel Lloyd Dulla is a fourth-year BS Information Technology student at Foundation University Dumaguete. He focuses on frontend web interfaces and dashboards, with supporting backend experience in PHP, CodeIgniter 4, Java, Spring Boot, MySQL, and REST APIs, plus hands-on IT support. He is ready immediately for a 650-hour OJT placement in Frontend, Web Development, or IT Support.",
+      text: "Jhemuel Lloyd Dulla is a fourth-year BS Information Technology student at Foundation University Dumaguete. He focuses on frontend web interfaces and dashboards, with supporting backend experience in PHP, CodeIgniter 4, Java, Spring Boot, MySQL, and REST APIs, plus hands-on IT support. He is ready immediately for a 600-hour OJT placement in Frontend, Web Development, or IT Support.",
       actions: [
         { label: 'Go to About Me', nav: 'about' },
         { label: 'Open Resume PDF', href: 'resume/resume.pdf' }
@@ -129,9 +129,9 @@ const KNOWLEDGE = [
   },
   {
     id: 'contact',
-    keywords: ['contact', 'email', 'phone', 'number', 'call', 'facebook', 'hire', 'ojt', 'intern', 'internship', 'location', 'dumaguete', 'reach', 'available', 'hours', '650', 'it support', 'support', 'immediately'],
+    keywords: ['contact', 'email', 'phone', 'number', 'call', 'facebook', 'hire', 'ojt', 'intern', 'internship', 'location', 'dumaguete', 'reach', 'available', 'hours', '600', 'it support', 'support', 'immediately'],
     reply: () => ({
-      text: 'Jhemuel is ready immediately for a 650-hour OJT placement in Frontend Development, Web Development, or IT Support (On-site in Dumaguete, Hybrid, or Remote). Email: jhemuellloyddulla012@gmail.com · Phone: 0967 072 7280.',
+      text: 'Jhemuel is ready immediately for a 600-hour OJT placement in Frontend Development, Web Development, or IT Support (On-site in Dumaguete, Hybrid, or Remote). Email: jhemuellloyddulla012@gmail.com · Phone: 0967 072 7280.',
       actions: [
         { label: 'Copy Email', copy: 'jhemuellloyddulla012@gmail.com' },
         { label: 'Copy Phone', copy: '0967 072 7280' },
