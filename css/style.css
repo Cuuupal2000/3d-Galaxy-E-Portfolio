@@ -69,8 +69,24 @@ button:focus-visible {
 
 .wrap {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 28px;
+}
+
+.hero-grid > *,
+.about-grid > *,
+.contact-panel > *,
+.planet-cards > *,
+.rocket-journey > *,
+.workflow-pipeline > *,
+.constellation-nodes > *,
+.toolkit-viewport,
+.toolkit-bar,
+.contact-links,
+.signal-link {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Loading Screen */
@@ -974,7 +990,10 @@ body.galaxy-mode .portfolio-shell {
   display: grid;
   place-items: center;
   perspective: 1100px;
-  padding: 20px 0;
+  padding: 24px 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .portrait-orbit-ring {
@@ -3762,27 +3781,60 @@ body.galaxy-mode .chat-launcher {
     padding: 12px 16px;
   }
   .hero {
-    padding: 82px 0 28px;
-    gap: 24px;
+    padding: 78px 0 24px;
+    gap: 22px;
   }
   .hero-copy::before {
-    inset: -16px -8px;
+    inset: -12px -4px;
   }
   .hero-eyebrow {
-    font-size: 0.66rem;
-    padding: 5px 11px;
+    font-size: 0.64rem;
+    padding: 6px 12px;
+    border-radius: 14px;
     line-height: 1.35;
+    max-width: 100%;
+  }
+  .hero-name {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+  .hero-tagline .script-accent {
+    font-size: 1.42rem;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-ctas .btn-primary,
+  .hero-ctas .btn-secondary {
+    justify-content: center;
+    width: 100%;
   }
   .hero-grid {
-    gap: 24px;
+    gap: 22px;
+  }
+  .profile-3d-stage {
+    width: min(280px, 76vw);
+  }
+  .portrait-orbit-ring.ring-outer {
+    width: min(306px, 84vw);
+    height: min(306px, 84vw);
+  }
+  .portrait-orbit-ring.ring-inner {
+    width: min(272px, 74vw);
+    height: min(272px, 74vw);
   }
   .browser-mockup.tilt-left,
   .browser-mockup.tilt-right {
     transform: none;
   }
+  .constellation-filters {
+    border-radius: 16px;
+    width: 100%;
+    justify-content: center;
+  }
   .roaming-astro {
-    width: 126px;
-    height: 66px;
+    width: 118px;
+    height: 62px;
   }
   .hero-stats {
     display: grid;
@@ -3863,6 +3915,8 @@ body.galaxy-mode .chat-launcher {
     background: transparent;
     border: 0;
     white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.72rem;
     line-height: 1.25;
   }
   .constellation-guide {
