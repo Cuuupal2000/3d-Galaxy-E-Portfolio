@@ -4286,6 +4286,101 @@ body.galaxy-mode .chat-launcher {
   }
 }
 
+/* =========================================================
+   INTERACTIVE RESUME PDF PREVIEW MODAL
+   ========================================================= */
+.resume-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(4, 4, 7, 0.84);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.resume-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.resume-modal-card {
+  width: min(940px, 100%);
+  height: min(88vh, 880px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: rgba(11, 12, 16, 0.98);
+  border: 1px solid rgba(217, 164, 65, 0.34);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.resume-modal-backdrop.open .resume-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.resume-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(16, 17, 23, 0.96);
+}
+
+.resume-modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.resume-modal-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.resume-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #14161c;
+}
+
+.resume-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 680px) {
+  .resume-modal-backdrop {
+    padding: 10px;
+  }
+  .resume-modal-card {
+    height: 86vh;
+    border-radius: 16px;
+  }
+  .resume-modal-head {
+    padding: 12px 14px;
+  }
+  .resume-modal-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 /* GPU-Composited Smoothness Hints & Reduced-Motion Guard */
 .astro-avatar,
 .builder-body,

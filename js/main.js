@@ -685,6 +685,43 @@ gsap.registerPlugin(ScrollTrigger);
     if (e.key === 'Escape' && ojtModal?.classList.contains('open')) closeOjtModal();
   });
 
+  // Interactive Resume PDF Preview Modal (intercepts all resume/resume.pdf links unless data-resume-direct)
+  const resumeModal = document.getElementById('resume-modal');
+  const resumeModalClose = document.getElementById('resume-modal-close');
+  const resumeIframe = document.getElementById('resume-iframe');
+
+  function openResumeModal() {
+    if (!resumeModal) return;
+    closeOjtModal();
+    if (resumeIframe && !resumeIframe.getAttribute('src')) {
+      resumeIframe.src = 'resume/resume.pdf#view=FitH';
+    }
+    resumeModal.classList.add('open');
+    resumeModal.setAttribute('aria-hidden', 'false');
+    resumeModalClose?.focus();
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.remove('open');
+    resumeModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('a[href="resume/resume.pdf"]');
+    if (!link || link.hasAttribute('data-resume-direct')) return;
+    e.preventDefault();
+    openResumeModal();
+  });
+
+  resumeModalClose?.addEventListener('click', closeResumeModal);
+  resumeModal?.addEventListener('click', (e) => {
+    if (e.target === resumeModal) closeResumeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && resumeModal?.classList.contains('open')) closeResumeModal();
+  });
+
   // Interactive, Non-Intrusive "RECRUIT ME!" Rocket Ship Flyby Scheduler
   const roamingRocket = document.getElementById('roaming-astro');
   if (roamingRocket) {
