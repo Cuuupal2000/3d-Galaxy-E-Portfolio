@@ -696,19 +696,10 @@ export class GalaxyUniverse {
     this._tweenCamera({ x: 6.5, y: 3.5, z: 13.5 }, { x: 0, y: 0, z: 0 }, 1.3);
   }
 
-  focusSection(sectionId) {
-    this.mode = 'section';
+  focusSection() {
+    this.mode = 'hero';
     this.selectedPlanetId = null;
     this.controls.enabled = false;
-    if (sectionId === 'about') {
-      this._tweenCamera({ x: 8, y: 4, z: 17 }, { x: -2.5, y: 0, z: 0 }, 1.2);
-    } else if (sectionId === 'skills') {
-      this._tweenCamera({ x: -12, y: 18, z: 44 }, { x: 0, y: 4, z: 0 }, 1.2);
-    } else if (sectionId === 'certs') {
-      this._tweenCamera({ x: 18, y: 16, z: 42 }, { x: 2, y: 0, z: 0 }, 1.2);
-    } else {
-      this._tweenCamera({ x: -8, y: 10, z: 36 }, { x: 0, y: 0, z: 0 }, 1.2);
-    }
   }
 
   focusPlanet(projectId) {
@@ -876,19 +867,9 @@ export class GalaxyUniverse {
       this.asteroidBelt.rotation.y += delta * 0.018 * motionScale;
     }
 
-    // Scroll-choreographed 3D camera when in normal document scroll mode
-    this._applyScrollCamera();
-
-    // Subtle mouse parallax in Hero / Section mode
-    if (!this.reducedMotion && (this.mode === 'hero' || this.mode === 'section')) {
-      this.mouseParallax.curX += (this.mouseParallax.x - this.mouseParallax.curX) * 0.04;
-      this.mouseParallax.curY += (this.mouseParallax.y - this.mouseParallax.curY) * 0.04;
-      this.scene.rotation.y = this.mouseParallax.curX * 0.045;
-      this.scene.rotation.x = this.mouseParallax.curY * 0.025;
-    } else {
-      this.scene.rotation.y *= 0.94;
-      this.scene.rotation.x *= 0.94;
-    }
+    // Keep background galaxy camera steady during normal page scrolling
+    this.scene.rotation.y *= 0.94;
+    this.scene.rotation.x *= 0.94;
 
     // Planets
     const orbitPause = this.mode === 'planet' ? 0.04 : 1;

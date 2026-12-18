@@ -490,19 +490,7 @@ gsap.registerPlugin(ScrollTrigger);
     );
   });
 
-  // GSAP ScrollTrigger: 3D Camera Scroll Choreography + Staggered Section Reveals
-  ScrollTrigger.create({
-    trigger: '#portfolio-shell',
-    start: 'top top',
-    end: 'bottom bottom',
-    scrub: true,
-    onUpdate: (self) => {
-      if (!document.body.classList.contains('galaxy-mode')) {
-        universe.setScrollProgress(self.progress);
-      }
-    }
-  });
-
+  // GSAP ScrollTrigger: Staggered Section Reveals (background 3D camera stays steady)
   if (!reducedMotion) {
     document.querySelectorAll('.section').forEach((sec) => {
       const items = sec.querySelectorAll('.section-head, .planet-card, .glass-card');

@@ -437,8 +437,8 @@ export const SKILLS_CONSTELLATION = [
     id: 'networking',
     name: 'Basic networking',
     group: 'Systems & IT',
-    x: 0.78,
-    y: 0.3,
+    x: 0.76,
+    y: 0.28,
     size: 1.1,
     tip: 'TCP/IP fundamentals, connectivity diagnostics, and Cisco Cyber Threat awareness.',
     links: ['git', 'windows', 'hardware']
@@ -447,8 +447,8 @@ export const SKILLS_CONSTELLATION = [
     id: 'windows',
     name: 'Windows troubleshooting',
     group: 'Systems & IT',
-    x: 0.83,
-    y: 0.56,
+    x: 0.88,
+    y: 0.48,
     size: 1.05,
     tip: 'OS diagnostics, configuration, and resolving system-level issues.',
     links: ['networking', 'hardware']
@@ -457,8 +457,8 @@ export const SKILLS_CONSTELLATION = [
     id: 'hardware',
     name: 'PC hardware repair',
     group: 'Systems & IT',
-    x: 0.78,
-    y: 0.63,
+    x: 0.76,
+    y: 0.7,
     size: 1.05,
     tip: 'Component diagnostics, assembly, maintenance, and hardware servicing.',
     links: ['networking', 'windows']
