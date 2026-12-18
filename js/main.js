@@ -87,10 +87,17 @@ gsap.registerPlugin(ScrollTrigger);
     });
   }
 
+  function setNavActive(navName) {
+    document.querySelectorAll('.nav-links a').forEach((a) => {
+      a.classList.toggle('active', a.dataset.nav === navName);
+    });
+  }
+
   function enterGalaxyMode(focusOverview = true) {
     document.body.classList.add('galaxy-mode');
     galaxyHud?.classList.add('active');
     galaxyHud?.setAttribute('aria-hidden', 'false');
+    setNavActive('galaxy');
     if (focusOverview) {
       closePlanetPanel(false);
       universe.focusGalaxy();
@@ -103,6 +110,7 @@ gsap.registerPlugin(ScrollTrigger);
     document.body.classList.remove('galaxy-mode');
     galaxyHud?.classList.remove('active');
     galaxyHud?.setAttribute('aria-hidden', 'true');
+    setNavActive('home');
     universe.focusHero();
   }
 
